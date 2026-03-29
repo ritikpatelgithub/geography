@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper II – Geography of India | GeoMaster UPSC</title>
+  <meta name="description" content="UPSC Geography Optional Paper II – Geography of India. Physiography, Monsoon, Resources, Agriculture, Industry and Regional Development with PYQs." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇮🇳</text></svg>" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">🌍</div><span>GeoMaster UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html" class="active">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – India</a>
+  <a href="quiz.html">📝 Quiz</a>
+  <a href="notes.html">📄 Notes</a>
+  <a href="progress.html">📊 Progress</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero" style="background:linear-gradient(135deg,#3d2b1f 0%,#7d5a2e 50%,#1a3d2b 100%)">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span style="color:#fff">Paper II – India</span></div>
+      <div style="font-size:3rem;margin-bottom:12px">🇮🇳</div>
+      <h1>Paper II – Geography of India</h1>
+      <p>Physical Setting · Climate · Resources · Population · Industry · Regional Development</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <span class="badge badge-sand">12 Topics</span>
+        <span class="badge badge-green">PYQs Included</span>
+        <span class="badge badge-ocean">Case Studies</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">📚 Topics</div>
+        <nav class="sidebar-nav">
+          <a href="#geological">🪨 Geological History</a>
+          <a href="#physiography">🏔️ Physiography of India</a>
+          <a href="#drainage">🌊 Drainage System</a>
+          <a href="#climate-india">🌧️ Indian Climate & Monsoon</a>
+          <a href="#vegetation">🌿 Vegetation & Soils</a>
+          <a href="#population-india">👥 Population of India</a>
+          <a href="#minerals">⛏️ Minerals & Energy</a>
+          <a href="#water-resources">💧 Water Resources</a>
+          <a href="#agriculture-india">🌾 Agriculture in India</a>
+          <a href="#industry">🏭 Industrial Regions</a>
+          <a href="#transport-india">🚂 Transport & Communication</a>
+          <a href="#regional-dev">📐 Regional Development</a>
+        </nav>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+          <div class="sidebar-title">📊 Progress</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" data-progress-bar style="width:0%"></div></div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px" data-progress-pct>0%</div>
+        </div>
+      </aside>
+
+      <main class="content-area">
+
+        <!-- 1. Geological History -->
+        <div class="content-section reveal" id="geological">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🪨</span> Geological History of India</h2>
+            <button class="bookmark-btn" data-id="geological" data-title="Geological History of India">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Era / Age</th><th>Rock System</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td>Archaean (Pre-Cambrian)</td><td>Dharwar, Cudappah, Vindhyan</td><td>Oldest; crystalline basement; Peninsular India</td></tr>
+              <tr><td>Palaeozoic</td><td>Gondwana system</td><td>Coal deposits; Gondwanaland breakup</td></tr>
+              <tr><td>Mesozoic</td><td>Deccan Trap (Late Cretaceous)</td><td>Volcanic basalt plateau; 65 Mya eruption</td></tr>
+              <tr><td>Cenozoic/Tertiary</td><td>Siwalik system</td><td>Himalayan uplift; sedimentary rocks</td></tr>
+              <tr><td>Recent/Quaternary</td><td>Indo-Gangetic Alluvium</td><td>Bhabhar, Terai, Bhangar, Khadar</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>India was part of Gondwanaland; separated ~130 Ma and drifted north</li>
+              <li>Collision with Eurasian plate ~50 Ma → Himalayas formed</li>
+              <li>Tethys Sea sediments uplifted to form Lesser and Greater Himalayas</li>
+              <li>Deccan Trap eruptions coincided with end-Cretaceous mass extinction</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="geological" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 2. Physiography -->
+        <div class="content-section reveal" id="physiography">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🏔️</span> Physiography of India</h2>
+            <button class="bookmark-btn" data-id="physiography" data-title="Physiography of India">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Division</th><th>Area %</th><th>Key Features</th></tr></thead>
+            <tbody>
+              <tr><td>Himalayan Mountains</td><td>~11%</td><td>Greater, Middle, Outer Himalayas; Karakoram, Trans-Himalayas</td></tr>
+              <tr><td>Northern Plains</td><td>~43%</td><td>Bhabhar, Terai, Bhangar, Khadar; densest population</td></tr>
+              <tr><td>Peninsular Plateau</td><td>~27.5%</td><td>Deccan Trap, Malwa, Chotanagpur; rich in minerals</td></tr>
+              <tr><td>Coastal Plains</td><td>~3%</td><td>Western (narrow, rocky) + Eastern (wider, deltaic)</td></tr>
+              <tr><td>Islands</td><td>&lt;1%</td><td>Andaman & Nicobar (Bay of Bengal); Lakshadweep (Arabian Sea)</td></tr>
+            </tbody>
+          </table>
+          <h3 class="content-h3">Himalayan Sub-divisions</h3>
+          <div class="flow-box">
+            <div class="flow-step">Greater Himalayas<br><small>Himadri; avg 6000m</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Middle Himalayas<br><small>Himachal; 1000–4500m</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Outer Himalayas<br><small>Shiwaliks; 600–1500m</small></div>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Describe the physiographic divisions of India with special emphasis on the Himalayan region.</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Distinguish between Bhangar and Khadar plains and their agricultural significance.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="physiography" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 3. Drainage -->
+        <div class="content-section reveal" id="drainage">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌊</span> Drainage System of India</h2>
+            <button class="bookmark-btn" data-id="drainage" data-title="Drainage System of India">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Feature</th><th>Himalayan Rivers</th><th>Peninsular Rivers</th></tr></thead>
+            <tbody>
+              <tr><td>Origin</td><td>Glaciers + monsoon</td><td>Monsoon only</td></tr>
+              <tr><td>Flow</td><td>Perennial</td><td>Seasonal (mostly)</td></tr>
+              <tr><td>Course</td><td>Antecedent; long</td><td>Consequent; shorter</td></tr>
+              <tr><td>Potential</td><td>HEP + Irrigation</td><td>HEP (gorges)</td></tr>
+              <tr><td>Delta</td><td>Large (Ganga, Brahmaputra)</td><td>Smaller (Krishna, Mahanadi)</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Important Rivers</div>
+            <ul>
+              <li>Indus system: Indus, Jhelum, Chenab, Ravi, Beas, Sutlej (most flow to Pakistan)</li>
+              <li>Ganga system: Yamuna, Ghaghra, Son, Gandak, Kosi (total length: 2525 km)</li>
+              <li>Brahmaputra: Longest (2990 km); originates in Tibet as Yarlung Tsangpo</li>
+              <li>Westward-flowing: Narmada, Tapi (drain into Arabian Sea through rift valleys)</li>
+              <li>Eastward-flowing: Mahanadi, Godavari, Krishna, Kaveri (drain into Bay of Bengal)</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Compare the major characteristics of Himalayan and Peninsular drainage systems of India.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Why do Narmada and Tapi flow westward unlike most Peninsular rivers?</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="drainage" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 4. Climate India -->
+        <div class="content-section reveal" id="climate-india">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌧️</span> Climate of India & Monsoon</h2>
+            <button class="bookmark-btn" data-id="climate-india" data-title="Indian Monsoon System">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Season</th><th>Period</th><th>Conditions</th></tr></thead>
+            <tbody>
+              <tr><td>Winter (Cold & Dry)</td><td>Dec – Feb</td><td>NE winds; Western Disturbances bring rain to NW</td></tr>
+              <tr><td>Pre-monsoon (Hot & Dry)</td><td>Mar – May</td><td>Max temps; Nor'westers (Kalbaisakhi); Mango showers</td></tr>
+              <tr><td>SW Monsoon</td><td>Jun – Sep</td><td>75% of annual rainfall; two branches</td></tr>
+              <tr><td>Retreating Monsoon (NE)</td><td>Oct – Dec</td><td>NE monsoon brings rain to Tamil Nadu & SE India</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Rainfall Distribution in India</div>
+            <ul>
+              <li>Highest: Mawsynram/Cherrapunji, Meghalaya (~11,000mm/yr)</li>
+              <li>Lowest: Jaisalmer, Rajasthan (&lt;100mm/yr)</li>
+              <li>Variability highest in arid zones; lowest in coastal/NE regions</li>
+              <li>Orographic rain: Western Ghats windward side vs. rain shadow (Deccan Plateau)</li>
+              <li>Cyclone season: Bay of Bengal most active (Oct–Dec)</li>
+            </ul>
+          </div>
+          <div class="case-study">
+            <div class="case-study-title">📍 Western Disturbances</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">Western Disturbances are extra-tropical cyclones originating over the Mediterranean Sea. They travel eastward and bring winter rain/snow to Punjab, Himachal Pradesh, J&K, and Uttarakhand. They are vital for Rabi crop (wheat) irrigation and for maintaining snowpack in Himalayas.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="climate-india" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 5. Vegetation & Soils -->
+        <div class="content-section reveal" id="vegetation">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌿</span> Natural Vegetation & Soils of India</h2>
+            <button class="bookmark-btn" data-id="vegetation" data-title="Vegetation & Soils">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Vegetation Type</th><th>Rainfall</th><th>Region</th></tr></thead>
+            <tbody>
+              <tr><td>Tropical Wet Evergreen</td><td>&gt;200cm</td><td>Western Ghats, Andaman, NE India</td></tr>
+              <tr><td>Tropical Moist Deciduous</td><td>100–200cm</td><td>Sal forests; Sub-Himalayan belt</td></tr>
+              <tr><td>Tropical Dry Deciduous</td><td>70–100cm</td><td>Teak forests; MP, AP, Karnataka</td></tr>
+              <tr><td>Tropical Thorn/Scrub</td><td>&lt;50cm</td><td>Rajasthan, Gujarat, Haryana</td></tr>
+              <tr><td>Montane/Alpine</td><td>Varies</td><td>Himalayan belt; rhododendron, conifer</td></tr>
+              <tr><td>Mangrove/Tidal</td><td>Coastal</td><td>Sundarbans (largest); Bhitarkanika</td></tr>
+            </tbody>
+          </table>
+          <h3 class="content-h3">Major Soil Types of India (ICAR Classification)</h3>
+          <table class="compare-table">
+            <thead><tr><th>Soil</th><th>Region</th><th>Crops</th></tr></thead>
+            <tbody>
+              <tr><td>Alluvial (most widespread)</td><td>Indo-Gangetic plains, deltas</td><td>Wheat, rice, sugarcane</td></tr>
+              <tr><td>Black/Regur</td><td>Deccan Plateau, Maharashtra</td><td>Cotton (retains moisture)</td></tr>
+              <tr><td>Red & Yellow</td><td>Eastern Deccan, Tamil Nadu</td><td>Millets, groundnut</td></tr>
+              <tr><td>Laterite</td><td>Kerala, Karnataka, NE India</td><td>Cashew, tea, coffee</td></tr>
+              <tr><td>Arid/Desert</td><td>Rajasthan, Gujarat</td><td>Drought-resistant crops</td></tr>
+              <tr><td>Mountain/Forest</td><td>Himalayan slopes</td><td>Tea, fruits</td></tr>
+            </tbody>
+          </table>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Discuss the distribution of major soil types in India and their agricultural suitability.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Why is black soil best suited for cotton cultivation in Maharashtra?</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="vegetation" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 6. Population India -->
+        <div class="content-section reveal" id="population-india">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">👥</span> Population of India</h2>
+            <button class="bookmark-btn" data-id="population-india" data-title="Population of India">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Census Facts (2011)</div>
+            <ul>
+              <li>Total Population: 1.21 billion (2011 Census); ~1.44 billion (2024 estimate)</li>
+              <li>Density: 382 persons/km² (highest in Bihar: 1,102; lowest in Arunachal: 17)</li>
+              <li>Literacy Rate: 74.04% (Male: 82.14%; Female: 65.46%)</li>
+              <li>Sex Ratio: 943 females per 1000 males (State: Kerala 1084; lowest: Haryana 879)</li>
+              <li>Decadal growth rate: 17.64% (2001–2011); declining trend</li>
+              <li>Urban population: 31.16% (2011); projected ~40% by 2030</li>
+            </ul>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Most Populous States</th><th>Least Populous</th><th>Highest Density</th></tr></thead>
+            <tbody>
+              <tr><td>UP (20 cr), Maharashtra</td><td>Sikkim, Mizoram</td><td>Bihar (1102/km²)</td></tr>
+              <tr><td>Bihar, West Bengal</td><td>Arunachal, Goa</td><td>West Bengal (1029/km²)</td></tr>
+            </tbody>
+          </table>
+          <div class="case-study">
+            <div class="case-study-title">📍 Demographic Dividend</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">India has 65% of its population below 35 years. This "demographic dividend" can fuel economic growth if complemented with quality education, healthcare, and employment. India is expected to remain in demographic dividend phase till 2055–2060, unlike China which is already ageing.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="population-india" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 7. Minerals & Energy -->
+        <div class="content-section reveal" id="minerals">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">⛏️</span> Minerals & Energy Resources</h2>
+            <button class="bookmark-btn" data-id="minerals" data-title="Minerals & Energy Resources">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Mineral</th><th>Leading State</th><th>Major Locations</th></tr></thead>
+            <tbody>
+              <tr><td>Iron Ore</td><td>Odisha, Jharkhand</td><td>Singhbhum, Keonjhar, Bailadila</td></tr>
+              <tr><td>Coal</td><td>Jharkhand, Odisha</td><td>Damodar Valley, Wardha, Godavari</td></tr>
+              <tr><td>Manganese</td><td>Odisha, Maharashtra</td><td>Balaghat, Sandur, Vizianagaram</td></tr>
+              <tr><td>Bauxite</td><td>Odisha, Gujarat</td><td>Koraput, Amarkantak</td></tr>
+              <tr><td>Copper</td><td>Rajasthan, Jharkhand</td><td>Khetri, Singhbhum</td></tr>
+              <tr><td>Petroleum</td><td>Gujarat, Assam</td><td>Ankaleshwar, Digboi, Mumbai High</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Energy Sources</div>
+            <ul>
+              <li>Thermal Power: 60%+ of India's generation; coal-based</li>
+              <li>Hydropower: ~10%; major plants – Bhakra Nangal, Tehri, Hirakud</li>
+              <li>Nuclear: ~3%; Tarapur, Kudankulam, RAPS, KAPS</li>
+              <li>Solar: Rajasthan most suitable; International Solar Alliance HQ at Gurugram</li>
+              <li>Wind: Tamil Nadu, Gujarat, Rajasthan highest capacity</li>
+              <li>India target: 500 GW from non-fossil fuels by 2030</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="minerals" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 8. Water Resources -->
+        <div class="content-section reveal" id="water-resources">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">💧</span> Water Resources of India</h2>
+            <button class="bookmark-btn" data-id="water-resources" data-title="Water Resources of India">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>India receives average 1170mm rainfall; total water resource: ~4000 BCM</li>
+              <li>Utilisable water: ~1123 BCM (surface: 690 BCM; groundwater: 433 BCM)</li>
+              <li>Inter-linking of Rivers (ILR): Connect surplus river basins with deficit ones; Ken-Betwa first</li>
+              <li>Groundwater depletion: Punjab, Haryana, Rajasthan most critical</li>
+              <li>Traditional water harvesting: Stepwells (Gujarat), Kunds (Rajasthan), Tanks (South India)</li>
+              <li>Jal Shakti Abhiyan, AMRUT, Atal Bhujal Yojana – water management schemes</li>
+            </ul>
+          </div>
+          <div class="case-study">
+            <div class="case-study-title">📍 Water Conflicts – Cauvery Dispute</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">The Cauvery River dispute between Karnataka and Tamil Nadu dates back to 1892. The Cauvery Water Tribunal (1990) and Supreme Court (2018) allocations reflect the core tension between upper riparian (Karnataka) and lower riparian (Tamil Nadu) states. Supreme Court allocated 177.25 TMC to Tamil Nadu and 284.75 TMC to Karnataka.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="water-resources" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 9. Agriculture India -->
+        <div class="content-section reveal" id="agriculture-india">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌾</span> Agriculture in India & Cropping Patterns</h2>
+            <button class="bookmark-btn" data-id="agriculture-india" data-title="Agriculture in India">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Season</th><th>Crops</th><th>Sown/Harvested</th></tr></thead>
+            <tbody>
+              <tr><td>Kharif</td><td>Rice, Jowar, Bajra, Cotton, Jute, Groundnut</td><td>Jun–Jul / Oct–Nov</td></tr>
+              <tr><td>Rabi</td><td>Wheat, Barley, Peas, Mustard</td><td>Oct–Nov / Mar–Apr</td></tr>
+              <tr><td>Zaid</td><td>Watermelon, Cucumber (short summer season)</td><td>Mar–May</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Agricultural Stats & Issues</div>
+            <ul>
+              <li>Agriculture: 18% of GDP; employs ~42% of workforce</li>
+              <li>Net Sown Area: ~141 million hectares</li>
+              <li>Green Revolution: Punjab, Haryana, Western UP benefited most → regional disparity</li>
+              <li>Second Green Revolution: Focus on eastern India (Bihar, West Bengal)</li>
+              <li>Land reforms: Zamindari abolition, Bhoodan movement, ceiling laws</li>
+              <li>MSP: Minimum Support Price for 23 crops; procurement primarily wheat and rice</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Examine the regional disparities created by the Green Revolution in India.</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Discuss the significance of land reforms in India's agricultural development.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="agriculture-india" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 10. Industry -->
+        <div class="content-section reveal" id="industry">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🏭</span> Industrial Regions of India</h2>
+            <button class="bookmark-btn" data-id="industry" data-title="Industrial Regions of India">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Industrial Region</th><th>Major Industries</th><th>Key Centres</th></tr></thead>
+            <tbody>
+              <tr><td>Mumbai–Pune (largest)</td><td>Cotton textiles, petrochemicals, IT</td><td>Mumbai, Pune, Nashik</td></tr>
+              <tr><td>Hooghly</td><td>Jute, engineering, chemicals</td><td>Kolkata, Howrah, Rishra</td></tr>
+              <tr><td>Ahmedabad-Vadodara</td><td>Cotton textiles, chemicals</td><td>Ahmedabad, Surat, Vadodara</td></tr>
+              <tr><td>Chota Nagpur</td><td>Iron & steel, heavy engineering</td><td>Jamshedpur, Bokaro, Dhanbad</td></tr>
+              <tr><td>Vishakhapatnam-Guntur</td><td>Shipbuilding, steel, refinery</td><td>Visakhapatnam, Kakinada</td></tr>
+              <tr><td>Bengaluru-Tamil Nadu</td><td>Electronics, aerospace, IT, textiles</td><td>Bengaluru, Chennai, Coimbatore</td></tr>
+            </tbody>
+          </table>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Discuss the factors responsible for the decentralisation of industries in India.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Explain the locational factors for cotton textile industry in India.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="industry" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 11. Transport India -->
+        <div class="content-section reveal" id="transport-india">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🚂</span> Transport & Communication in India</h2>
+            <button class="bookmark-btn" data-id="transport-india" data-title="Transport & Communication India">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Transport Facts</div>
+            <ul>
+              <li>Railways: 4th largest network; 67,368 km; two gauges (Broad + Metre); 13 million passengers/day</li>
+              <li>Road network: 6.3 million km total; National Highways ~1.5 lakh km (NHAI manages)</li>
+              <li>Golden Quadrilateral: Connects Delhi-Mumbai-Chennai-Kolkata (5846 km)</li>
+              <li>North-South & East-West corridors: Srinagar to Kanyakumari + Porbandar to Silchar</li>
+              <li>Waterways: Only 3 National Waterways operationally significant (NW-1: Ganga, NW-2: Brahmaputra)</li>
+              <li>Major ports: Mumbai (largest traffic), JNPT (containers), Kandla, Chennai, Vishakhapatnam</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="transport-india" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 12. Regional Development -->
+        <div class="content-section reveal" id="regional-dev">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">📐</span> Regional Development & Planning in India</h2>
+            <button class="bookmark-btn" data-id="regional-dev" data-title="Regional Development & Planning">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Planning Concepts</div>
+            <ul>
+              <li>Five Year Plans (1951–2017): Replaced by NITI Aayog's three-year Action Agenda</li>
+              <li>PURA (Provision of Urban Amenities in Rural Areas): Dr. APJ Abdul Kalam's concept</li>
+              <li>DMIC (Delhi-Mumbai Industrial Corridor): 1483 km long; 24 nodes/smart cities</li>
+              <li>BIMARU states: Bihar, MP, Rajasthan, UP – lagging regions; high fertility, low HDI</li>
+              <li>Aspirational Districts Programme: 112 most backward districts; convergence approach</li>
+              <li>Tribal regions: PESA Act, 5th/6th Schedule areas; tribal sub-plan</li>
+            </ul>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Region</th><th>Characteristics</th><th>Development Issues</th></tr></thead>
+            <tbody>
+              <tr><td>North-East India</td><td>Biodiversity rich; hilly; insurgency-hit</td><td>Connectivity, economic backwardness</td></tr>
+              <tr><td>Himalayan Region</td><td>Ecologically fragile; tourism potential</td><td>Infrastructure, disaster vulnerability</td></tr>
+              <tr><td>Deccan Plateau</td><td>Mineral-rich; rain shadow</td><td>Drought-prone; tribal displacement</td></tr>
+              <tr><td>Coastal Regions</td><td>Fisheries, ports, tourism</td><td>Sea level rise, cyclones, overfishing</td></tr>
+            </tbody>
+          </table>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Analyse the concept of regional development planning in India with reference to Five Year Plans.</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Examine the socio-economic factors responsible for the backwardness of North-East India.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="regional-dev" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)">
+          <a href="paper1-human.html" class="btn btn-secondary">← Paper I Human</a>
+          <a href="quiz.html" class="btn btn-primary">Take a Quiz →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-text">🌍 GeoMaster UPSC</div><p>A premium Geography learning platform for UPSC Optional aspirants.</p></div>
+      <div class="footer-col"><h4>Paper I</h4><a href="paper1-physical.html">Physical Geography</a><a href="paper1-human.html">Human Geography</a></div>
+      <div class="footer-col"><h4>Paper II</h4><a href="paper2-india.html">Geography of India</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a><a href="progress.html">Progress</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 GeoMaster UPSC</span><span>Designed to help you succeed 🎯</span></div>
+  </div>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

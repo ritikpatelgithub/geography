@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper I – Physical Geography | GeoMaster UPSC</title>
+  <meta name="description" content="Complete UPSC Geography Optional Paper I – Physical Geography. Study Geomorphology, Climatology, Oceanography, and Biogeography with diagrams and PYQs." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌋</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌍</div>
+      <span>GeoMaster UPSC</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html" class="active">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" title="Search topics" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical Geography</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human Geography</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – Geography of India</a>
+  <a href="quiz.html">📝 Quiz & MCQs</a>
+  <a href="notes.html">📄 Notes & Downloads</a>
+  <a href="progress.html">📊 Progress Dashboard</a>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>›</span><span style="color:#fff">Paper I – Physical Geography</span>
+      </div>
+      <div style="font-size:3rem;margin-bottom:12px">🌋</div>
+      <h1>Paper I – Physical Geography</h1>
+      <p>Geomorphology · Climatology · Oceanography · Biogeography · Environmental Geography</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <span class="badge badge-green">18 Topics</span>
+        <span class="badge badge-ocean">PYQs Included</span>
+        <span class="badge badge-sand">Diagrams & Maps</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT LAYOUT -->
+<div class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="content-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-title">📚 Topics</div>
+        <nav class="sidebar-nav">
+          <a href="#discipline">🌐 Geography as a Discipline</a>
+          <a href="#origin-earth">🪐 Origin of the Earth</a>
+          <a href="#interior-earth">🔥 Interior of the Earth</a>
+          <a href="#plate-tectonics">🌋 Plate Tectonics</a>
+          <a href="#volcanoes">💥 Volcanoes & Earthquakes</a>
+          <a href="#weathering">⛏️ Weathering & Erosion</a>
+          <a href="#landforms">🏔️ Landforms</a>
+          <a href="#atmosphere">🌫️ Atmosphere</a>
+          <a href="#heat-budget">☀️ Heat Budget</a>
+          <a href="#pressure-winds">💨 Pressure & Winds</a>
+          <a href="#monsoon">🌧️ Monsoon</a>
+          <a href="#cyclones">🌀 Cyclones</a>
+          <a href="#koppen">🗺️ Köppen Classification</a>
+          <a href="#ocean-floor">🌊 Ocean Floor</a>
+          <a href="#ocean-currents">🔁 Ocean Currents</a>
+          <a href="#tides">🌕 Tides</a>
+          <a href="#ecosystems">🌿 Ecosystems & Biomes</a>
+          <a href="#biodiversity">🦋 Biodiversity</a>
+        </nav>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+          <div class="sidebar-title">📊 Your Progress</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" data-progress-bar style="width:0%"></div></div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px" data-progress-pct>0%</div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content-area">
+
+        <!-- 1. Geography as a Discipline -->
+        <div class="content-section reveal" id="discipline">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌐</span> Geography as a Discipline</h2>
+            <button class="bookmark-btn" data-id="discipline" data-title="Geography as a Discipline" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">Geography is the study of the Earth's surface, its physical and human features, and the relationships between people and their environments. It bridges natural sciences and social sciences.</p>
+          <h3 class="content-h3">Major Approaches</h3>
+          <div class="flow-box">
+            <div class="flow-step">Systematic<br><small>By theme</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Regional<br><small>By area</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Quantitative<br><small>Statistical</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Humanistic<br><small>Human-centric</small></div>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Hartshorne: Geography studies areal differentiation – spatial variation in phenomena</li>
+              <li>Humboldt & Ritter: Founders of modern geography (Systematic & Regional approaches)</li>
+              <li>Dualism: Physical vs. Human; Systematic vs. Regional; Determinism vs. Possibilism</li>
+              <li>Environmental Determinism (Ratzel) – nature determines human actions</li>
+              <li>Possibilism (Vidal de la Blache) – humans modify environment using possibilities</li>
+              <li>Neo-Determinism / Stop and Go Determinism (Griffith Taylor)</li>
+            </ul>
+          </div>
+          <div class="upsc-note">
+            <div class="upsc-note-title">📘 UPSC Angle</div>
+            <p>Questions often ask about dualism in geography – Determinism vs. Possibilism. Remember key geographers and their schools of thought.</p>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Discuss the nature and scope of geography as a discipline.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Critically examine the concept of Neo-determinism.</div>
+            <div class="pyq-item"><span class="pyq-year">2016</span>Distinguish between Determinism and Possibilism with examples.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="discipline" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 2. Origin of the Earth -->
+        <div class="content-section reveal" id="origin-earth">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🪐</span> Origin of the Earth</h2>
+            <button class="bookmark-btn" data-id="origin-earth" data-title="Origin of the Earth" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">Various hypotheses explain the origin of the Earth and the solar system, from early religious explanations to modern scientific theories like the Big Bang.</p>
+          <table class="compare-table">
+            <thead><tr><th>Hypothesis</th><th>Proponent</th><th>Key Idea</th></tr></thead>
+            <tbody>
+              <tr><td>Nebular Hypothesis</td><td>Kant & Laplace</td><td>Solar system from rotating nebula</td></tr>
+              <tr><td>Planetesimal Hypothesis</td><td>Chamberlin & Moulton</td><td>Planetesimals formed Earth</td></tr>
+              <tr><td>Tidal/Binary Star</td><td>Jeans & Jeffreys</td><td>Tidal filament from passing star</td></tr>
+              <tr><td>Big Bang Theory</td><td>Georges Lemaître</td><td>Universe began ~13.8 billion years ago</td></tr>
+              <tr><td>Modern Nebular</td><td>Otto Schmidt</td><td>Cold cloud of dust & gas</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Earth is approximately 4.6 billion years old</li>
+              <li>Big Bang occurred ~13.8 billion years ago</li>
+              <li>Accretion of planetesimals formed the proto-Earth</li>
+              <li>Moon formation: Giant impact hypothesis (Theia collision)</li>
+              <li>Hadean → Archean → Proterozoic → Phanerozoic eons</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Discuss the nebular hypothesis of the origin of the solar system.</div>
+            <div class="pyq-item"><span class="pyq-year">2017</span>Compare the major theories regarding the origin of Earth.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="origin-earth" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 3. Interior of the Earth -->
+        <div class="content-section reveal" id="interior-earth">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🔥</span> Interior of the Earth</h2>
+            <button class="bookmark-btn" data-id="interior-earth" data-title="Interior of the Earth" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">Direct (mines, boreholes) and indirect (seismology) sources help us understand Earth's interior layers.</p>
+          <table class="compare-table">
+            <thead><tr><th>Layer</th><th>Depth</th><th>Composition</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td>Crust (Sial/Sima)</td><td>0–35 km</td><td>Si, Al / Si, Mg</td><td>Solid</td></tr>
+              <tr><td>Mantle</td><td>35–2900 km</td><td>Silicate rocks</td><td>Solid (plastic)</td></tr>
+              <tr><td>Outer Core</td><td>2900–5100 km</td><td>Fe, Ni</td><td>Liquid</td></tr>
+              <tr><td>Inner Core</td><td>5100–6371 km</td><td>Fe, Ni</td><td>Solid</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points – Seismic Waves</div>
+            <ul>
+              <li>P-waves (Primary): Travel through solids & liquids; fastest</li>
+              <li>S-waves (Secondary): Only through solids; indicates liquid outer core</li>
+              <li>L-waves (Love/Rayleigh): Surface waves; most destructive</li>
+              <li>Mohorovičić Discontinuity: Between crust & mantle (~35 km)</li>
+              <li>Gutenberg Discontinuity: Between mantle & outer core (2900 km)</li>
+              <li>Lehmann Discontinuity: Between outer & inner core (5100 km)</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>How do seismic waves help in understanding the Earth's interior? Explain.</div>
+            <div class="pyq-item"><span class="pyq-year">2018</span>Describe the internal structure of the Earth with the help of a diagram.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="interior-earth" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 4. Plate Tectonics -->
+        <div class="content-section reveal" id="plate-tectonics">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌋</span> Plate Tectonics</h2>
+            <button class="bookmark-btn" data-id="plate-tectonics" data-title="Plate Tectonics" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">Plate tectonics is the unifying theory of geology explaining the movement of Earth's lithospheric plates, responsible for earthquakes, volcanoes, and mountain building.</p>
+          <h3 class="content-h3">Types of Plate Boundaries</h3>
+          <table class="compare-table">
+            <thead><tr><th>Boundary Type</th><th>Movement</th><th>Features</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Convergent</td><td>Towards each other</td><td>Subduction, fold mountains</td><td>Himalayas, Andes</td></tr>
+              <tr><td>Divergent</td><td>Away from each other</td><td>Rift valleys, mid-ocean ridges</td><td>Mid-Atlantic Ridge</td></tr>
+              <tr><td>Transform</td><td>Sliding past</td><td>Fault lines, earthquakes</td><td>San Andreas Fault</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Wegener's Continental Drift (1912): Pangaea split into Laurasia & Gondwanaland</li>
+              <li>Evidence: Matching coastlines, Glossopteris fossils, similar rock types</li>
+              <li>Sea Floor Spreading (Hess, 1960): New crust forms at mid-ocean ridges</li>
+              <li>7 major plates: Pacific, North American, Eurasian, African, Antarctic, Indo-Australian, South American</li>
+              <li>Driving forces: Mantle convection currents, slab pull, ridge push</li>
+            </ul>
+          </div>
+          <div class="case-study">
+            <div class="case-study-title">📍 Case Study: Himalayan Formation</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">The collision of the Indo-Australian plate with the Eurasian plate ~50 million years ago formed the Himalayas through continental-continental convergence. The Tethys Sea sediments were uplifted to form these fold mountains. The plates still converge at ~5 cm/year, making the Himalayas seismically active.</p>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Discuss the theory of plate tectonics and explain how it accounts for the distribution of earthquakes and volcanoes.</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Describe the evidences in support of Wegener's continental drift theory.</div>
+            <div class="pyq-item"><span class="pyq-year">2017</span>What is sea floor spreading? Discuss its role in plate tectonics.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="plate-tectonics" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 5. Volcanoes & Earthquakes -->
+        <div class="content-section reveal" id="volcanoes">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">💥</span> Volcanoes & Earthquakes</h2>
+            <button class="bookmark-btn" data-id="volcanoes" data-title="Volcanoes & Earthquakes" title="Bookmark">🔖</button>
+          </div>
+          <h3 class="content-h3">Types of Volcanoes</h3>
+          <table class="compare-table">
+            <thead><tr><th>Type</th><th>Shape</th><th>Lava</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Shield Volcano</td><td>Broad, flat</td><td>Basaltic (low viscosity)</td><td>Mauna Loa, Hawaii</td></tr>
+              <tr><td>Composite/Strato</td><td>Steep, conical</td><td>Andesitic (high viscosity)</td><td>Mt. Fuji, Vesuvius</td></tr>
+              <tr><td>Cinder Cone</td><td>Small, steep</td><td>Pyroclastic material</td><td>Paricutin, Mexico</td></tr>
+              <tr><td>Caldera</td><td>Collapsed crater</td><td>Viscous</td><td>Crater Lake, Oregon</td></tr>
+            </tbody>
+          </table>
+          <h3 class="content-h3">Earthquake Zones</h3>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Focus (Hypocenter): Point of origin within Earth; Epicenter: Point on surface above focus</li>
+              <li>Richter Scale: Measures magnitude (logarithmic); Mercalli: Intensity of damage</li>
+              <li>Ring of Fire: Pacific Ocean earthquake/volcano zone (80% of world's earthquakes)</li>
+              <li>India's seismic zones: Zone II (low) to Zone V (very high – Himalayan belt)</li>
+              <li>Tsunami caused by submarine earthquakes, volcanoes, or landslides</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Describe the different types of volcanoes and their global distribution.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Explain the geographical distribution of earthquakes and their relationship with plate boundaries.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="volcanoes" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 6. Weathering & Erosion -->
+        <div class="content-section reveal" id="weathering">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">⛏️</span> Weathering & Mass Wasting</h2>
+            <button class="bookmark-btn" data-id="weathering" data-title="Weathering & Erosion" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Type</th><th>Process</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Physical/Mechanical</td><td>Freeze-thaw, exfoliation, block disintegration</td><td>Desert pavements, talus slopes</td></tr>
+              <tr><td>Chemical</td><td>Oxidation, hydration, solution, carbonation</td><td>Laterite soils, karst</td></tr>
+              <tr><td>Biological</td><td>Root action, burrowing organisms</td><td>Root wedging</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Mass Wasting Types</div>
+            <ul>
+              <li>Rockfall: Free fall of rocks from cliffs</li>
+              <li>Landslide: Rapid movement of rock/soil mass</li>
+              <li>Soil Creep: Slowest; individual soil particles move downslope</li>
+              <li>Mudflow/Debris Flow: Water-saturated material flows rapidly</li>
+              <li>Solifluction: Waterlogged soil flows in periglacial regions</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="weathering" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 7. Landforms -->
+        <div class="content-section reveal" id="landforms">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🏔️</span> Landforms (Fluvial, Glacial, Desert)</h2>
+            <button class="bookmark-btn" data-id="landforms" data-title="Landforms" title="Bookmark">🔖</button>
+          </div>
+          <h3 class="content-h3">Fluvial Landforms (River)</h3>
+          <div class="flow-box">
+            <div class="flow-step">V-shaped valley<br><small>Upper course</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Meanders<br><small>Middle course</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Delta / Estuary<br><small>Lower course</small></div>
+          </div>
+          <h3 class="content-h3">Glacial Landforms</h3>
+          <table class="compare-table">
+            <thead><tr><th>Erosional</th><th>Depositional</th></tr></thead>
+            <tbody>
+              <tr><td>Cirque, Arête, Horn</td><td>Moraine (terminal, lateral, medial)</td></tr>
+              <tr><td>U-shaped valley, Fjord</td><td>Drumlin, Esker, Outwash plain</td></tr>
+              <tr><td>Hanging valley, Paternoster lake</td><td>Erratic, Till plain</td></tr>
+            </tbody>
+          </table>
+          <h3 class="content-h3">Arid/Desert Landforms</h3>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Features</div>
+            <ul>
+              <li>Erosional: Inselberg, Hamada, Reg, Yardang, Pediment, Bajada</li>
+              <li>Depositional: Barchan dune, Seif dune, Loess, Playa lake</li>
+              <li>Karst (limestone): Stalactites, Stalagmites, Sinkholes, Caves</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Describe the erosional and depositional landforms associated with glacial processes.</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Explain the formation of various desert landforms with diagram.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="landforms" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 8. Atmosphere -->
+        <div class="content-section reveal" id="atmosphere">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌫️</span> Atmospheric Structure & Composition</h2>
+            <button class="bookmark-btn" data-id="atmosphere" data-title="Atmospheric Structure" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Layer</th><th>Height</th><th>Key Feature</th></tr></thead>
+            <tbody>
+              <tr><td>Troposphere</td><td>0–12 km</td><td>Weather occurs; temp decreases with height</td></tr>
+              <tr><td>Stratosphere</td><td>12–50 km</td><td>Ozone layer; temp increases</td></tr>
+              <tr><td>Mesosphere</td><td>50–80 km</td><td>Coldest layer; meteors burn up</td></tr>
+              <tr><td>Thermosphere</td><td>80–700 km</td><td>Aurora; satellites orbit</td></tr>
+              <tr><td>Exosphere</td><td>700+ km</td><td>Outermost; merges with space</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Atmospheric Composition (Dry Air)</div>
+            <ul>
+              <li>Nitrogen (N₂): 78.09% – most abundant</li>
+              <li>Oxygen (O₂): 20.95% – essential for respiration</li>
+              <li>Argon (Ar): 0.93%</li>
+              <li>CO₂: 0.04% – greenhouse gas; increasing due to human activity</li>
+              <li>Tropopause: Boundary between troposphere & stratosphere</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="atmosphere" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 9. Heat Budget -->
+        <div class="content-section reveal" id="heat-budget">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">☀️</span> Heat Budget of the Earth</h2>
+            <button class="bookmark-btn" data-id="heat-budget" data-title="Heat Budget of Earth" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">The Earth maintains a balance between incoming solar radiation (insolation) and outgoing terrestrial radiation, maintaining a constant average temperature.</p>
+          <div class="flow-box">
+            <div class="flow-step">100 units<br><small>Incoming solar</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">35 units<br><small>Reflected (albedo)</small></div>
+            <div class="flow-arrow">+</div>
+            <div class="flow-step">65 units<br><small>Absorbed</small></div>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Albedo: Reflectivity of Earth's surface (~30% for Earth as whole)</li>
+              <li>Terrestrial radiation: Longwave infrared radiation emitted by Earth</li>
+              <li>Greenhouse Effect: CO₂, H₂O vapor, CH₄, N₂O absorb terrestrial radiation</li>
+              <li>Lapse Rate: Normal ~ 6.5°C per 1000m; Dry adiabatic: 10°C/1000m</li>
+              <li>Temperature inversion: Temperature increases with height (anticyclones, valleys)</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Explain the concept of heat budget of the Earth and its role in global climate regulation.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="heat-budget" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 10. Pressure & Winds -->
+        <div class="content-section reveal" id="pressure-winds">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">💨</span> Pressure Belts & Wind Systems</h2>
+            <button class="bookmark-btn" data-id="pressure-winds" data-title="Pressure & Wind Systems" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Latitude</th><th>Pressure Belt</th><th>Winds</th></tr></thead>
+            <tbody>
+              <tr><td>0° (Equator)</td><td>ITCZ (Low)</td><td>Doldrums (calm)</td></tr>
+              <tr><td>30°N/S</td><td>Sub-tropical High</td><td>Trade winds & Westerlies diverge</td></tr>
+              <tr><td>60°N/S</td><td>Sub-polar Low</td><td>Polar front; Westerlies meet Polar</td></tr>
+              <tr><td>90°N/S</td><td>Polar High</td><td>Polar easterlies</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Local Winds</div>
+            <ul>
+              <li>Foehn/Chinook: Warm, dry wind on leeward side of mountains</li>
+              <li>Mistral: Cold, dry wind blowing from Central France to Mediterranean</li>
+              <li>Sirocco: Hot, dry wind from Sahara to Mediterranean</li>
+              <li>Loo: Hot, dry wind in North India (summer)</li>
+              <li>Harmattan: Dry wind from Sahara to West Africa</li>
+              <li>Coriolis Force: Deflects winds right in NH, left in SH</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Describe the global pressure belts and their influence on wind systems.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="pressure-winds" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 11. Monsoon -->
+        <div class="content-section reveal" id="monsoon">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌧️</span> Monsoon – Indian & Global</h2>
+            <button class="bookmark-btn" data-id="monsoon" data-title="Monsoon" title="Bookmark">🔖</button>
+          </div>
+          <p class="content-p">Monsoon is a seasonal reversal of winds. India has two major monsoon seasons: Southwest (June–September) and Northeast (October–December).</p>
+          <h3 class="content-h3">Mechanism of Indian Monsoon</h3>
+          <div class="flow-box">
+            <div class="flow-step">Intense heating<br><small>of land in summer</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Low pressure<br><small>over Asia</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">SE Trades<br><small>cross equator</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">SW Monsoon<br><small>hits India</small></div>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Theories & Factors</div>
+            <ul>
+              <li>Flohn's Theory: Shift of ITCZ northward in summer drives monsoon</li>
+              <li>El Niño (ENSO): Warm Pacific waters weaken Indian monsoon; La Niña strengthens it</li>
+              <li>Tibetan Plateau: Acts as elevated heat source; intensifies low pressure</li>
+              <li>Jet Streams: Subtropical jet retreats, Tropical easterly jet develops → onset of monsoon</li>
+              <li>Arabian Sea Branch: Hits Western Ghats → heavy rainfall; Bay of Bengal Branch → NE India</li>
+            </ul>
+          </div>
+          <div class="case-study">
+            <div class="case-study-title">📍 Case Study: Kerala Monsoon Onset</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">The Southwest Monsoon typically arrives at Kerala around June 1st, marked by heavy rainfall, strong winds, and thunder. It is the most critical event for India's agricultural calendar. The Bay of Bengal branch is more moisture-laden as it crosses India's landmass.</p>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>How does the Tibetan Plateau influence the onset and strength of the Indian monsoon?</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Discuss the impact of El Niño on Indian monsoon with examples.</div>
+            <div class="pyq-item"><span class="pyq-year">2018</span>Explain the mechanism of Indian Southwest Monsoon.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="monsoon" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 12. Cyclones -->
+        <div class="content-section reveal" id="cyclones">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌀</span> Cyclones & Anticyclones</h2>
+            <button class="bookmark-btn" data-id="cyclones" data-title="Cyclones & Anticyclones" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Feature</th><th>Tropical Cyclone</th><th>Temperate Cyclone</th></tr></thead>
+            <tbody>
+              <tr><td>Origin</td><td>Warm tropical oceans (> 27°C)</td><td>Polar front (cold & warm air)</td></tr>
+              <tr><td>Size</td><td>100–500 km</td><td>1000–3000 km</td></tr>
+              <tr><td>Season</td><td>Summer (May–November)</td><td>Winter (year-round temperate)</td></tr>
+              <tr><td>Winds</td><td>Very strong (> 120 km/h)</td><td>Moderate</td></tr>
+              <tr><td>Eye</td><td>Present (calm)</td><td>Absent</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Tropical cyclones called: Hurricane (Atlantic), Typhoon (Pacific), Cyclone (Indian Ocean)</li>
+              <li>Conditions: Sea temp > 27°C, Coriolis force, low wind shear, high humidity</li>
+              <li>Anticyclone: High pressure, clear skies, diverging winds, stable weather</li>
+              <li>Fronts (Temperate): Cold front (cold air advances), Warm front, Occluded front</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Compare tropical and temperate cyclones with respect to their origin, structure, and impact.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="cyclones" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 13. Köppen Classification -->
+        <div class="content-section reveal" id="koppen">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🗺️</span> Köppen Climate Classification</h2>
+            <button class="bookmark-btn" data-id="koppen" data-title="Köppen Climate Classification" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Group</th><th>Type</th><th>Region</th></tr></thead>
+            <tbody>
+              <tr><td>A – Tropical</td><td>Af, Am, Aw</td><td>Equatorial, Monsoon, Savanna</td></tr>
+              <tr><td>B – Arid</td><td>BWh, BWk, BSh</td><td>Hot/cold desert, Steppe</td></tr>
+              <tr><td>C – Temperate</td><td>Cfa, Cfb, Cs</td><td>Humid subtropical, Marine, Mediterranean</td></tr>
+              <tr><td>D – Continental</td><td>Dfa, Dfb, Dfc</td><td>Humid continental, Subarctic</td></tr>
+              <tr><td>E – Polar</td><td>ET, EF</td><td>Tundra, Ice cap</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Trewartha's Modification</div>
+            <ul>
+              <li>Added Group 'B' (Subtropical) as modification to Köppen for tropical regions</li>
+              <li>More suitable for tropical countries like India</li>
+              <li>Koppen used letters: Capital = temperature, lowercase = precipitation pattern</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="koppen" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 14. Ocean Floor -->
+        <div class="content-section reveal" id="ocean-floor">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌊</span> Ocean Floor Relief</h2>
+            <button class="bookmark-btn" data-id="ocean-floor" data-title="Ocean Floor Relief" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Feature</th><th>Depth</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Continental Shelf</td><td>0–200m</td><td>Gently sloping extension of continent; rich fishing grounds</td></tr>
+              <tr><td>Continental Slope</td><td>200–2000m</td><td>Steep drop from shelf to ocean floor</td></tr>
+              <tr><td>Continental Rise</td><td>2000–4000m</td><td>Sediment accumulation at base of slope</td></tr>
+              <tr><td>Abyssal Plain</td><td>4000–6000m</td><td>Very flat; deepest and largest part</td></tr>
+              <tr><td>Oceanic Trenches</td><td>6000–11000m</td><td>Deepest points; subduction zones</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Notable Trenches & Ridges</div>
+            <ul>
+              <li>Mariana Trench (Pacific): Deepest point – Challenger Deep (~11,034m)</li>
+              <li>Mid-Atlantic Ridge: Longest submarine mountain range; divergent boundary</li>
+              <li>Seamounts: Isolated submarine mountains (extinct volcanoes)</li>
+              <li>Guyots: Flat-topped seamounts</li>
+              <li>Java Trench: Deepest in Indian Ocean (~7,725m)</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="ocean-floor" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 15. Ocean Currents -->
+        <div class="content-section reveal" id="ocean-currents">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🔁</span> Ocean Currents</h2>
+            <button class="bookmark-btn" data-id="ocean-currents" data-title="Ocean Currents" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Ocean</th><th>Warm Currents</th><th>Cold Currents</th></tr></thead>
+            <tbody>
+              <tr><td>Atlantic</td><td>Gulf Stream, N. Atlantic Drift, Brazil</td><td>Labrador, Canaries, Benguela</td></tr>
+              <tr><td>Pacific</td><td>Kuroshio (Japan), N. Pacific, Alaska</td><td>Oyashio, California, Humboldt (Peru)</td></tr>
+              <tr><td>Indian</td><td>Agulhas, Mozambique, SW Monsoon Drift</td><td>West Australian, Somali (seasonal)</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Effects of Ocean Currents</div>
+            <ul>
+              <li>Warm currents: Moderate climate; more rainfall in coastal areas</li>
+              <li>Cold currents: Fog formation; fishing grounds (upwelling nutrient-rich water)</li>
+              <li>Desert formation on west coasts: Cold currents (Atacama, Namib, Saharan coast)</li>
+              <li>Thermohaline Circulation (Great Ocean Conveyor Belt): Global heat redistribution</li>
+              <li>North Atlantic Deep Water (NADW): Critical for European climate regulation</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Discuss the role of ocean currents in influencing the climate of adjacent coastal areas.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Explain the thermohaline circulation and its significance for global climate.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="ocean-currents" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 16. Tides -->
+        <div class="content-section reveal" id="tides">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌕</span> Tides</h2>
+            <button class="bookmark-btn" data-id="tides" data-title="Tides" title="Bookmark">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Tides caused by gravitational pull of Moon (primarily) and Sun</li>
+              <li>Spring Tides: Sun, Moon, Earth aligned (new/full moon) – highest tides</li>
+              <li>Neap Tides: Moon at 90° to Sun-Earth line – lowest tidal range</li>
+              <li>Diurnal: One high + one low tide per day (Gulf of Mexico)</li>
+              <li>Semi-diurnal: Two high + two low tides per day (most common)</li>
+              <li>Bay of Fundy (Canada): Highest tidal range in world (~17m)</li>
+              <li>Tidal energy potential: Gulf of Khambhat, Sundarbans (India)</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="tides" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 17. Ecosystems & Biomes -->
+        <div class="content-section reveal" id="ecosystems">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌿</span> Ecosystems & Biomes</h2>
+            <button class="bookmark-btn" data-id="ecosystems" data-title="Ecosystems & Biomes" title="Bookmark">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Biome</th><th>Climate</th><th>Vegetation</th><th>Region</th></tr></thead>
+            <tbody>
+              <tr><td>Tropical Rainforest</td><td>Hot, wet year-round</td><td>Dense canopy, epiphytes</td><td>Amazon, Congo, SE Asia</td></tr>
+              <tr><td>Savanna</td><td>Tropical, seasonal dry</td><td>Tall grasses, scattered trees</td><td>Africa, Brazil (Cerrado)</td></tr>
+              <tr><td>Mediterranean</td><td>Hot dry summer, mild wet winter</td><td>Sclerophytic shrubs</td><td>Mediterranean basin, California</td></tr>
+              <tr><td>Temperate Grassland</td><td>Continental, semi-arid</td><td>Grasses (no trees)</td><td>Prairies, Steppes, Pampas</td></tr>
+              <tr><td>Taiga/Boreal</td><td>Cold, short summer</td><td>Coniferous (pine, spruce)</td><td>Russia, Canada</td></tr>
+              <tr><td>Tundra</td><td>Arctic, permafrost</td><td>Mosses, lichens, sedges</td><td>Arctic, alpine regions</td></tr>
+            </tbody>
+          </table>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="ecosystems" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 18. Biodiversity -->
+        <div class="content-section reveal" id="biodiversity">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🦋</span> Biodiversity & Environmental Degradation</h2>
+            <button class="bookmark-btn" data-id="biodiversity" data-title="Biodiversity" title="Bookmark">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Three levels: Genetic, Species, Ecosystem diversity</li>
+              <li>Biodiversity hotspots: 36 globally; India has 4 (Himalaya, Western Ghats, Indo-Burma, Sundaland)</li>
+              <li>IUCN Red List categories: Extinct, Critically Endangered, Endangered, Vulnerable, Near Threatened</li>
+              <li>Convention on Biological Diversity (CBD): 1992, Rio Earth Summit</li>
+              <li>Threats: Habitat loss, invasive species, pollution, overexploitation, climate change</li>
+              <li>Nagoya Protocol (2010): ABS – Access and Benefit Sharing of genetic resources</li>
+            </ul>
+          </div>
+          <div class="case-study">
+            <div class="case-study-title">📍 Case Study: Western Ghats Biodiversity</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">The Western Ghats is one of India's 4 biodiversity hotspots with over 5,000 species of flowering plants, 139 mammal species, 508 bird species, and 179 amphibian species. It receives heavy orographic rainfall (over 3,000mm annually) and is home to the Nilgiri Biosphere Reserve.</p>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Discuss the concept of biodiversity hotspots and their significance for conservation.</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Examine the causes and consequences of biodiversity loss globally.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="biodiversity" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- Navigation between pages -->
+        <div style="display:flex;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)">
+          <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+          <a href="paper1-human.html" class="btn btn-primary">Paper I – Human Geography →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">🌍 GeoMaster UPSC</div>
+        <p>A premium Geography learning platform for UPSC Optional aspirants. Visual, structured, and exam-focused.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Paper I</h4>
+        <a href="paper1-physical.html">Physical Geography</a>
+        <a href="paper1-human.html">Human Geography</a>
+      </div>
+      <div class="footer-col">
+        <h4>Paper II</h4>
+        <a href="paper2-india.html">Geography of India</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="quiz.html">Quiz & MCQs</a>
+        <a href="notes.html">Notes & PDFs</a>
+        <a href="progress.html">Progress Tracker</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GeoMaster UPSC. Built for aspirants.</span>
+      <span>Designed to help you succeed 🎯</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

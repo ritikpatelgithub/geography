@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper I – Human Geography | GeoMaster UPSC</title>
+  <meta name="description" content="UPSC Geography Optional Paper I – Human Geography. Population, Settlements, Economic Geography, Models and Theories with PYQs." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏙️</text></svg>" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">🌍</div><span>GeoMaster UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html" class="active">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – India</a>
+  <a href="quiz.html">📝 Quiz</a>
+  <a href="notes.html">📄 Notes</a>
+  <a href="progress.html">📊 Progress</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>›</span><span style="color:#fff">Paper I – Human Geography</span>
+      </div>
+      <div style="font-size:3rem;margin-bottom:12px">🏙️</div>
+      <h1>Paper I – Human Geography</h1>
+      <p>Population · Settlements · Economic Geography · Models & Theories</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <span class="badge badge-ocean">11 Topics</span>
+        <span class="badge badge-green">PYQs Included</span>
+        <span class="badge badge-sand">Key Models</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">📚 Topics</div>
+        <nav class="sidebar-nav">
+          <a href="#perspectives">🌐 Perspectives in Human Geography</a>
+          <a href="#population-growth">👥 Population Growth & Distribution</a>
+          <a href="#migration">✈️ Migration Theories</a>
+          <a href="#settlements">🏘️ Rural & Urban Settlements</a>
+          <a href="#agriculture">🌾 Types of Agriculture</a>
+          <a href="#weber">🏭 Weber's Industrial Location</a>
+          <a href="#transport">🚂 Transport & Trade</a>
+          <a href="#central-place">🗺️ Central Place Theory</a>
+          <a href="#von-thunen">🔄 Von Thünen Model</a>
+          <a href="#rostow">📈 Rostow's Growth Model</a>
+          <a href="#regional-planning">📐 Regional Planning</a>
+        </nav>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+          <div class="sidebar-title">📊 Your Progress</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" data-progress-bar style="width:0%"></div></div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px" data-progress-pct>0%</div>
+        </div>
+      </aside>
+
+      <main class="content-area">
+
+        <!-- 1. Perspectives -->
+        <div class="content-section reveal" id="perspectives">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌐</span> Perspectives in Human Geography</h2>
+            <button class="bookmark-btn" data-id="perspectives" data-title="Perspectives in Human Geography">🔖</button>
+          </div>
+          <p class="content-p">Human Geography examines the relationship between human societies and their physical environments. It has evolved through multiple schools of thought.</p>
+          <table class="compare-table">
+            <thead><tr><th>School/Approach</th><th>Key Idea</th><th>Proponent</th></tr></thead>
+            <tbody>
+              <tr><td>Determinism</td><td>Nature controls humans</td><td>Ratzel, Semple, Huntington</td></tr>
+              <tr><td>Possibilism</td><td>Humans modify environment</td><td>Vidal de la Blache, Lucien Febvre</td></tr>
+              <tr><td>Neo-determinism</td><td>Stop-and-Go: Nature sets limits</td><td>Griffith Taylor</td></tr>
+              <tr><td>Radical Geography</td><td>Marxist; spatial inequality & class</td><td>Harvey, Castells</td></tr>
+              <tr><td>Behavioural Geography</td><td>Human perception & decision making</td><td>Wolpert, Kirk</td></tr>
+              <tr><td>Humanistic Geography</td><td>Sense of place; lived experience</td><td>Tuan, Relph</td></tr>
+              <tr><td>Feminist Geography</td><td>Gender-space relations</td><td>Massey, Rose</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Quantitative Revolution (1950s–60s): Use of statistics, models, GIS → positivism</li>
+              <li>Spatial Science: Geography as study of spatial patterns and distributions</li>
+              <li>Time Geography (Hägerstrand): Movement of people through space-time paths</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Critically examine the relevance of possibilism in the 21st century.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Discuss the development of human geography as a discipline with special reference to quantitative revolution.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="perspectives" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 2. Population Growth -->
+        <div class="content-section reveal" id="population-growth">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">👥</span> Population Growth & Distribution</h2>
+            <button class="bookmark-btn" data-id="population-growth" data-title="Population Growth & Distribution">🔖</button>
+          </div>
+          <h3 class="content-h3">Demographic Transition Model (DTM)</h3>
+          <table class="compare-table">
+            <thead><tr><th>Stage</th><th>Birth Rate</th><th>Death Rate</th><th>Growth</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Stage 1 – Pre-industrial</td><td>High</td><td>High</td><td>Low/stable</td><td>Pre-industrial societies</td></tr>
+              <tr><td>Stage 2 – Early industrial</td><td>High</td><td>Declining</td><td>Rapid</td><td>19th c. Europe</td></tr>
+              <tr><td>Stage 3 – Late industrial</td><td>Declining</td><td>Low</td><td>Slowing</td><td>India today</td></tr>
+              <tr><td>Stage 4 – Post-industrial</td><td>Low</td><td>Low</td><td>Stable</td><td>USA, France</td></tr>
+              <tr><td>Stage 5 – Negative</td><td>Very low</td><td>Low</td><td>Negative</td><td>Germany, Japan</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Population Theories</div>
+            <ul>
+              <li>Malthus (1798): Population grows geometrically; food arithmetically → population checks</li>
+              <li>Marx: Overpopulation is class-based, not natural; capitalism creates surplus labour</li>
+              <li>Optimum Population: Population level that maximises per capita production</li>
+              <li>Overpopulation: Population > optimum; Underpopulation: Population &lt; optimum</li>
+              <li>World population: ~8.1 billion (2024); projected ~10 billion by 2050</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Explain the Demographic Transition Model. Which stage does India fall in and why?</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Critically analyse Malthusian theory of population with respect to contemporary world.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="population-growth" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 3. Migration -->
+        <div class="content-section reveal" id="migration">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">✈️</span> Migration Theories</h2>
+            <button class="bookmark-btn" data-id="migration" data-title="Migration Theories">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Theories</div>
+            <ul>
+              <li><strong>Ravenstein's Laws (1885):</strong> Short distance migration dominant; step-by-step pattern; urban areas attract more migrants; economic motives primary</li>
+              <li><strong>Lee's Push-Pull Theory:</strong> Origin factors (push) + Destination factors (pull) + Intervening obstacles + Personal factors</li>
+              <li><strong>Gravity Model:</strong> Migration ∝ Population × 1/Distance²</li>
+              <li><strong>Zelinsky's Mobility Transition:</strong> Migration pattern changes with development stage</li>
+              <li><strong>Stouffer's Theory:</strong> Migration ∝ Intervening opportunities (not distance)</li>
+            </ul>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Voluntary</td><td>Free choice (economic / social)</td><td>Rural-urban migration</td></tr>
+              <tr><td>Forced</td><td>Pushed out (war, disaster)</td><td>Syrian refugees, Partition 1947</td></tr>
+              <tr><td>Internal</td><td>Within country</td><td>Bihar → Mumbai workers</td></tr>
+              <tr><td>International</td><td>Cross borders</td><td>South Asia → Gulf</td></tr>
+              <tr><td>Seasonal</td><td>Temporary, cyclic</td><td>Agricultural workers</td></tr>
+              <tr><td>Transmigration</td><td>Government-sponsored</td><td>Indonesia's transmigration</td></tr>
+            </tbody>
+          </table>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Discuss Lee's push-pull theory of migration with suitable examples.</div>
+            <div class="pyq-item"><span class="pyq-year">2018</span>Evaluate Ravenstein's laws of migration in the context of modern migration patterns.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="migration" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 4. Settlements -->
+        <div class="content-section reveal" id="settlements">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🏘️</span> Rural & Urban Settlements</h2>
+            <button class="bookmark-btn" data-id="settlements" data-title="Rural & Urban Settlements">🔖</button>
+          </div>
+          <h3 class="content-h3">Rural Settlement Patterns</h3>
+          <table class="compare-table">
+            <thead><tr><th>Pattern</th><th>Shape</th><th>Characteristic</th></tr></thead>
+            <tbody>
+              <tr><td>Linear</td><td>Along road/river</td><td>Common in plains along highways</td></tr>
+              <tr><td>Nucleated/Compact</td><td>Clustered together</td><td>Defence, water source; North India plains</td></tr>
+              <tr><td>Dispersed</td><td>Scattered far apart</td><td>Low density; hilly/jungle areas</td></tr>
+              <tr><td>Circular</td><td>Around central feature</td><td>Around pond/tank</td></tr>
+              <tr><td>Cross-shaped</td><td>Road intersection</td><td>Junction villages</td></tr>
+            </tbody>
+          </table>
+          <h3 class="content-h3">Urban Morphology Models</h3>
+          <table class="compare-table">
+            <thead><tr><th>Model</th><th>Proponent</th><th>Concept</th></tr></thead>
+            <tbody>
+              <tr><td>Concentric Zone</td><td>Burgess (1925)</td><td>City grows in concentric rings from CBD</td></tr>
+              <tr><td>Sector Model</td><td>Hoyt (1939)</td><td>City grows in wedge/sectors along transport lines</td></tr>
+              <tr><td>Multiple Nuclei</td><td>Harris & Ullman (1945)</td><td>Multiple growth centres, not one CBD</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Urbanisation Facts</div>
+            <ul>
+              <li>World urban population: Over 55%; projected 68% by 2050</li>
+              <li>Primate City: Dominant city disproportionately large (e.g. Bangkok, Paris)</li>
+              <li>Rank-Size Rule (Zipf): 2nd city = 1/2 of primate, 3rd = 1/3, etc.</li>
+              <li>Millionaire Cities: Cities with > 1 million population</li>
+              <li>Megalopolis: Chain of metropolitan areas (e.g. BosWash corridor)</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Compare Burgess's concentric zone model with Hoyt's sector model of urban land use.</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Explain the concept of primate city and rank-size rule of cities.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="settlements" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 5. Agriculture -->
+        <div class="content-section reveal" id="agriculture">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🌾</span> Types of Agriculture</h2>
+            <button class="bookmark-btn" data-id="agriculture" data-title="Types of Agriculture">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Type</th><th>Region</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td>Shifting/Jhum cultivation</td><td>Tropics (NE India)</td><td>Slash-and-burn; subsistence</td></tr>
+              <tr><td>Intensive subsistence</td><td>Monsoon Asia</td><td>Small plots, high labour, rice/wheat</td></tr>
+              <tr><td>Extensive commercial</td><td>Prairies, Pampas</td><td>Large farms, mechanisation, wheat/corn</td></tr>
+              <tr><td>Plantation</td><td>Tropics (tea, coffee, rubber)</td><td>Single crop (monoculture), export-oriented</td></tr>
+              <tr><td>Mediterranean</td><td>Mediterranean climate</td><td>Grapes, olives, citrus; mixed farming</td></tr>
+              <tr><td>Dairy farming</td><td>NW Europe, N America</td><td>Near markets; high perishability</td></tr>
+              <tr><td>Nomadic herding</td><td>Arid/semi-arid zones</td><td>Seasonal movement with livestock</td></tr>
+            </tbody>
+          </table>
+          <div class="case-study">
+            <div class="case-study-title">📍 Case Study: Green Revolution</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem">The Green Revolution (1960s–70s) introduced High Yielding Varieties (HYV) of wheat and rice, chemical fertilisers, and irrigation. Indian wheat production jumped from 11 million tonnes (1960) to 55 million tonnes (1990). However, it created regional imbalances (Punjab, Haryana privileged), soil degradation, and declining water tables.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="agriculture" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 6. Weber -->
+        <div class="content-section reveal" id="weber">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🏭</span> Weber's Industrial Location Theory</h2>
+            <button class="bookmark-btn" data-id="weber" data-title="Weber's Industrial Location Theory">🔖</button>
+          </div>
+          <p class="content-p">Alfred Weber (1909) proposed that industries locate where total transportation and labour costs are minimised — the concept of least cost location.</p>
+          <div class="flow-box">
+            <div class="flow-step">Transport Cost<br><small>Weight × Distance</small></div>
+            <div class="flow-arrow">+</div>
+            <div class="flow-step">Labour Cost<br><small>If savings > transport</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Agglomeration<br><small>Cluster benefits</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Optimal Location<br><small>Least Cost Point</small></div>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Concepts</div>
+            <ul>
+              <li><strong>Material Index:</strong> Weight of localised materials ÷ weight of product; > 1 = material-oriented</li>
+              <li><strong>Isodapanes:</strong> Lines of equal total transport cost; help find optimal location</li>
+              <li><strong>Agglomeration Economies:</strong> Benefits of clustering (shared services, labour pool)</li>
+              <li><strong>Deglomeration:</strong> Move away from cluster when costs outweigh benefits</li>
+              <li><strong>Criticism:</strong> Ignores demand side, perfect competition assumption, behavioural factors</li>
+              <li>Lösch's Demand Cone complements Weber by adding market/demand factors</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Critically evaluate Weber's theory of industrial location.</div>
+            <div class="pyq-item"><span class="pyq-year">2019</span>Explain the concept of material index and its role in Weber's least cost theory.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="weber" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 7. Transport & Trade -->
+        <div class="content-section reveal" id="transport">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🚂</span> Transport & Trade Networks</h2>
+            <button class="bookmark-btn" data-id="transport" data-title="Transport & Trade Networks">🔖</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Mode</th><th>Advantage</th><th>Limitation</th></tr></thead>
+            <tbody>
+              <tr><td>Railways</td><td>Bulk goods; energy efficient; fast</td><td>Fixed routes; high capital cost</td></tr>
+              <tr><td>Roadways</td><td>Door-to-door; flexible</td><td>Limited capacity; pollution</td></tr>
+              <tr><td>Waterways</td><td>Cheapest for bulk; low energy</td><td>Slow; limited to navigable routes</td></tr>
+              <tr><td>Airways</td><td>Fastest; long distance</td><td>Very expensive; high carbon</td></tr>
+              <tr><td>Pipelines</td><td>Continuous flow; low cost per unit</td><td>Only liquids/gases; fixed route</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Network Analysis</div>
+            <ul>
+              <li>Connectivity Index (β): Links ÷ Nodes; higher = better connected</li>
+              <li>Cyclomatic Number (γ): Actual circuits ÷ Maximum possible circuits</li>
+              <li>Shimbel Index: Accessibility of each node to all others</li>
+              <li>Trade Theory – Comparative Advantage (Ricardo): Each country exports what it produces most efficiently relative to others</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="transport" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 8. Central Place Theory -->
+        <div class="content-section reveal" id="central-place">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🗺️</span> Central Place Theory – Christaller</h2>
+            <button class="bookmark-btn" data-id="central-place" data-title="Central Place Theory">🔖</button>
+          </div>
+          <p class="content-p">Walter Christaller (1933) proposed that settlements exist to provide goods and services to surrounding market areas, arranging in a hierarchical hexagonal pattern.</p>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Concepts</div>
+            <ul>
+              <li><strong>Threshold:</strong> Minimum population needed to support a good/service</li>
+              <li><strong>Range:</strong> Maximum distance consumers travel for a good</li>
+              <li><strong>K = 3 (Marketing Principle):</strong> Each central place serves 3 lower-order places (1 + 6×½ = 3)</li>
+              <li><strong>K = 4 (Traffic Principle):</strong> Settlements on transport routes</li>
+              <li><strong>K = 7 (Administrative Principle):</strong> Each centre controls 7 lower-order places</li>
+              <li>Lösch's modification: More flexible hexagonal arrangement based on profit maximisation</li>
+              <li>Criticism: Assumes uniform plain, equal purchasing power, rational consumers</li>
+            </ul>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Order</th><th>Example</th><th>Goods Provided</th></tr></thead>
+            <tbody>
+              <tr><td>Low order (hamlet)</td><td>Village shops</td><td>Daily necessities (bread, milk)</td></tr>
+              <tr><td>Middle order (town)</td><td>District towns</td><td>Schools, hospitals, banks</td></tr>
+              <tr><td>High order (city)</td><td>State capitals</td><td>Universities, specialized services</td></tr>
+            </tbody>
+          </table>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2022</span>Explain Christaller's Central Place Theory. How relevant is it in the context of modern urbanisation?</div>
+            <div class="pyq-item"><span class="pyq-year">2018</span>Distinguish between K=3, K=4, and K=7 principles in Central Place Theory.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="central-place" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 9. Von Thunen -->
+        <div class="content-section reveal" id="von-thunen">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">🔄</span> Von Thünen's Agricultural Location Model</h2>
+            <button class="bookmark-btn" data-id="von-thunen" data-title="Von Thünen Model">🔖</button>
+          </div>
+          <p class="content-p">Johann Heinrich Von Thünen (1826) proposed concentric rings of agricultural land use around a market town based on land rent and transport costs.</p>
+          <table class="compare-table">
+            <thead><tr><th>Ring</th><th>Crop/Activity</th><th>Reason</th></tr></thead>
+            <tbody>
+              <tr><td>Ring 1 (Innermost)</td><td>Market gardening, dairy</td><td>Perishable; needs to be nearest</td></tr>
+              <tr><td>Ring 2</td><td>Forestry (fuel/timber)</td><td>Heavy/bulky; high transport cost then</td></tr>
+              <tr><td>Ring 3</td><td>Intensive crop rotation</td><td>Moderate perishability</td></tr>
+              <tr><td>Ring 4</td><td>Extensive crop rotation</td><td>Less intensive</td></tr>
+              <tr><td>Ring 5</td><td>Three-field system</td><td>Low intensity grain</td></tr>
+              <tr><td>Ring 6 (Outermost)</td><td>Ranching/extensive grazing</td><td>Least perishable; animals walk to market</td></tr>
+            </tbody>
+          </table>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+              <li>Economic Rent = (Market price – Production cost) – Transport cost</li>
+              <li>Bid Rent: Maximum rent a farmer can pay; declines with distance</li>
+              <li>Isolated State Assumptions: Single market, uniform plain, rational farmers, no trade</li>
+              <li>Modern Relevance: Modified by rivers, multiple markets, refrigeration, transport improvements</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Discuss Von Thünen's model of agricultural land use. To what extent is it applicable in developing countries?</div>
+            <div class="pyq-item"><span class="pyq-year">2017</span>Explain the concept of economic rent and bid rent curve in Von Thünen's model.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="von-thunen" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 10. Rostow -->
+        <div class="content-section reveal" id="rostow">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">📈</span> Rostow's Stages of Economic Growth</h2>
+            <button class="bookmark-btn" data-id="rostow" data-title="Rostow's Growth Model">🔖</button>
+          </div>
+          <p class="content-p">W.W. Rostow (1960) proposed that all economies pass through five linear stages of development, from traditional society to mass consumption.</p>
+          <div class="flow-box">
+            <div class="flow-step">1. Traditional Society<br><small>Subsistence</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">2. Preconditions<br><small>for Takeoff</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">3. Takeoff<br><small>Rapid growth</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">4. Drive to Maturity<br><small>Diversification</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">5. Mass Consumption<br><small>Consumer goods</small></div>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Points & Criticism</div>
+            <ul>
+              <li>Takeoff: Investment rises to 10%+ of GDP; leading sectors emerge</li>
+              <li>India's takeoff period: ~1951 (Five Year Plans began)</li>
+              <li>Criticism: Linear/Eurocentric model; ignores colonialism and dependency</li>
+              <li>Frank's Dependency Theory: Underdevelopment is structural; core exploits periphery</li>
+              <li>Wallerstein: World System Theory – Core, Semi-periphery, Periphery</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2020</span>Critically examine Rostow's model of economic growth. How does Frank's Dependency Theory differ?</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="rostow" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <!-- 11. Regional Planning -->
+        <div class="content-section reveal" id="regional-planning">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+            <h2 class="content-h2"><span class="icon">📐</span> Regional Planning Concepts</h2>
+            <button class="bookmark-btn" data-id="regional-planning" data-title="Regional Planning">🔖</button>
+          </div>
+          <div class="key-points">
+            <div class="key-points-title">🔑 Key Concepts</div>
+            <ul>
+              <li><strong>Growth Pole Theory (Perroux):</strong> Development concentrated in poles; trickles down</li>
+              <li><strong>Growth Centre:</strong> Actual urban centres designated for development</li>
+              <li><strong>Core-Periphery Model (Friedmann):</strong> Regional inequality between developed core and lagging periphery</li>
+              <li><strong>Spread Effect (Myrdal):</strong> Development diffuses outward from growth centre</li>
+              <li><strong>Backwash Effect (Myrdal):</strong> Resources, talent sucked into core → periphery impoverished</li>
+              <li><strong>Cumulative Causation:</strong> Success breeds more success (virtuous/vicious cycle)</li>
+              <li>India: Special Economic Zones (SEZs), DMIC, smart cities as regional planning tools</li>
+            </ul>
+          </div>
+          <div class="pyq-box">
+            <div class="pyq-title">📝 Previous Year Questions</div>
+            <div class="pyq-item"><span class="pyq-year">2023</span>Discuss Perroux's growth pole theory and examine its application in India's regional development planning.</div>
+            <div class="pyq-item"><span class="pyq-year">2021</span>Critically examine Myrdal's theory of cumulative causation in the context of regional disparities.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm mark-read-btn" data-id="regional-planning" style="margin-top:16px">Mark as Read</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)">
+          <a href="paper1-physical.html" class="btn btn-secondary">← Paper I Physical</a>
+          <a href="paper2-india.html" class="btn btn-primary">Paper II – India →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">🌍 GeoMaster UPSC</div>
+        <p>A premium Geography learning platform for UPSC Optional aspirants.</p>
+      </div>
+      <div class="footer-col"><h4>Paper I</h4><a href="paper1-physical.html">Physical Geography</a><a href="paper1-human.html">Human Geography</a></div>
+      <div class="footer-col"><h4>Paper II</h4><a href="paper2-india.html">Geography of India</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a><a href="progress.html">Progress</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 GeoMaster UPSC</span><span>Designed to help you succeed 🎯</span></div>
+  </div>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

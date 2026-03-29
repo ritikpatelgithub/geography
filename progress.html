@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Dashboard | GeoMaster UPSC</title>
+  <meta name="description" content="Track your UPSC Geography Optional preparation progress. Monitor topics completed, quiz scores, and overall readiness." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>" />
+  <style>
+    .stat-card {
+      background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-lg);
+      padding:28px; text-align:center; transition:all var(--trans);
+    }
+    .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+    .stat-card-num {
+      font-family:var(--font-head); font-size:2.8rem; font-weight:900;
+      background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .stat-card-label { font-size:0.875rem; color:var(--text-muted); margin-top:4px; }
+    .topic-checklist { display:flex; flex-direction:column; gap:6px; }
+    .topic-check-item {
+      display:flex; align-items:center; gap:12px; padding:12px 16px;
+      background:var(--bg-primary); border:1px solid var(--border); border-radius:var(--radius-md);
+      transition:all var(--trans); cursor:pointer;
+    }
+    .topic-check-item.done { background:var(--green-pale); border-color:var(--green-light); }
+    [data-theme="dark"] .topic-check-item.done { background:rgba(82,183,136,0.1); border-color:var(--green-mid); }
+    .check-circle {
+      width:22px; height:22px; border-radius:50%; border:2px solid var(--border);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px;
+      transition:all var(--trans); background:var(--bg-secondary);
+    }
+    .topic-check-item.done .check-circle { background:var(--green-mid); border-color:var(--green-mid); color:#fff; }
+    .topic-check-label { flex:1; font-size:0.875rem; font-weight:500; color:var(--text-secondary); }
+    .topic-check-item.done .topic-check-label { color:var(--green-dark); }
+    [data-theme="dark"] .topic-check-item.done .topic-check-label { color:var(--green-light); }
+    .topic-check-tag { font-size:0.7rem; }
+    .quiz-record-row {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+      padding:14px 16px; border-bottom:1px solid var(--border); font-size:0.875rem;
+    }
+    .quiz-record-row:last-child { border-bottom:none; }
+    .score-badge {
+      padding:4px 12px; border-radius:100px; font-weight:700; font-size:0.8rem;
+    }
+    .section-title-sm { font-family:var(--font-head); font-size:1.3rem; font-weight:700; margin-bottom:20px; color:var(--text-primary); }
+    .reset-btn {
+      padding:8px 18px; border-radius:100px; border:1.5px solid #e74c3c; color:#e74c3c;
+      background:none; font-size:0.8rem; font-weight:600; cursor:pointer; transition:all var(--trans);
+      font-family:var(--font-body);
+    }
+    .reset-btn:hover { background:#ffe8e8; }
+    .big-progress-wrap {
+      background:var(--border); border-radius:100px; height:16px; overflow:hidden; margin:12px 0;
+    }
+    .big-progress-fill {
+      height:100%; border-radius:100px;
+      background:linear-gradient(90deg,var(--green-mid),var(--green-light),var(--ocean-light));
+      transition:width 1s ease-in-out;
+    }
+    .motivation-card {
+      background:linear-gradient(135deg,var(--green-dark),var(--ocean-dark));
+      color:#fff; border-radius:var(--radius-xl); padding:40px; text-align:center;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">🌍</div><span>GeoMaster UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html" class="active">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – India</a>
+  <a href="quiz.html">📝 Quiz</a>
+  <a href="notes.html">📄 Notes</a>
+  <a href="progress.html">📊 Progress</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero" style="background:linear-gradient(135deg,#0d2818 0%,#1a3d2b 40%,#023e8a 100%)">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span style="color:#fff">Progress Dashboard</span></div>
+      <div style="font-size:3rem;margin-bottom:12px">📊</div>
+      <h1>Your Progress Dashboard</h1>
+      <p>Track your UPSC Geography preparation — topics read, quizzes attempted, bookmarks saved</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:48px">
+  <div class="container">
+
+    <!-- Overall Progress Section -->
+    <div class="card reveal" style="margin-bottom:40px;padding:36px">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+        <div>
+          <div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;margin-bottom:4px">📈 Overall Preparation Progress</div>
+          <div style="color:var(--text-muted);font-size:0.9rem">Based on topics marked as read across all chapters</div>
+        </div>
+        <button class="reset-btn" onclick="resetProgress()">🗑 Reset Progress</button>
+      </div>
+      <div class="big-progress-wrap">
+        <div class="big-progress-fill" id="bigProgressBar" style="width:0%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-muted);margin-top:8px">
+        <span id="progressCountLabel">0 / 41 topics completed</span>
+        <span id="progressPctLabel" style="font-weight:700;color:var(--green-mid)">0%</span>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid-4 reveal" style="margin-bottom:48px">
+      <div class="stat-card">
+        <div style="font-size:2rem;margin-bottom:8px">📖</div>
+        <div class="stat-card-num" id="topicsReadCount">0</div>
+        <div class="stat-card-label">Topics Read</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:2rem;margin-bottom:8px">🔖</div>
+        <div class="stat-card-num" id="bookmarkCount">0</div>
+        <div class="stat-card-label">Bookmarks Saved</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:2rem;margin-bottom:8px">📝</div>
+        <div class="stat-card-num" id="quizAttemptCount">0</div>
+        <div class="stat-card-label">Quizzes Attempted</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:2rem;margin-bottom:8px">🏆</div>
+        <div class="stat-card-num" id="bestScoreLabel">—</div>
+        <div class="stat-card-label">Best Quiz Score</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid-2 reveal" style="gap:32px;margin-bottom:48px">
+
+      <!-- Topic Checklist -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div class="section-title-sm">📋 Topic Checklist</div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div class="badge badge-green" style="margin-bottom:12px">🌋 Paper I – Physical Geography</div>
+          <div class="topic-checklist" id="checklistPhysical"></div>
+        </div>
+
+        <div style="margin-bottom:16px;margin-top:24px">
+          <div class="badge" style="background:#e8d5f5;color:#7d3c98;margin-bottom:12px">🏙️ Paper I – Human Geography</div>
+          <div class="topic-checklist" id="checklistHuman"></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <div class="badge badge-sand" style="margin-bottom:12px">🇮🇳 Paper II – India</div>
+          <div class="topic-checklist" id="checklistIndia"></div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Bookmarks -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="section-title-sm">🔖 Saved Bookmarks</div>
+          <div id="bookmarksList">
+            <div style="text-align:center;padding:32px 16px;color:var(--text-muted);font-size:0.9rem">
+              <div style="font-size:2.5rem;margin-bottom:12px">🔖</div>
+              <p>No bookmarks yet. While reading a topic, click the bookmark icon to save it here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz History -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="section-title-sm" style="margin-bottom:0">📝 Quiz History</div>
+            <button class="reset-btn" onclick="clearQuizHistory()" style="font-size:0.75rem;padding:6px 12px">Clear</button>
+          </div>
+          <div id="quizHistoryList">
+            <div style="text-align:center;padding:32px 16px;color:var(--text-muted);font-size:0.9rem">
+              <div style="font-size:2.5rem;margin-bottom:12px">📝</div>
+              <p>No quiz history yet. <a href="quiz.html" style="color:var(--green-mid);font-weight:600">Take your first quiz →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Motivation Card -->
+    <div class="motivation-card reveal">
+      <div style="font-size:3rem;margin-bottom:16px">🎯</div>
+      <h2 style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;margin-bottom:12px">Keep Going, Aspirant!</h2>
+      <p style="color:rgba(255,255,255,0.7);max-width:500px;margin:0 auto 28px;font-size:1rem;line-height:1.7">
+        "Success is the sum of small efforts, repeated day in and day out." Every topic you master brings you one step closer to clearing UPSC Geography Optional.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="paper1-physical.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)">📖 Continue Reading</a>
+        <a href="quiz.html" class="btn btn-lg" style="background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:#fff">📝 Practice Quiz</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-text">🌍 GeoMaster UPSC</div><p>A premium Geography learning platform for UPSC Optional aspirants.</p></div>
+      <div class="footer-col"><h4>Paper I</h4><a href="paper1-physical.html">Physical Geography</a><a href="paper1-human.html">Human Geography</a></div>
+      <div class="footer-col"><h4>Paper II</h4><a href="paper2-india.html">Geography of India</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a><a href="progress.html">Progress</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 GeoMaster UPSC</span><span>Designed to help you succeed 🎯</span></div>
+  </div>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+<script>
+// ===== TOPIC DEFINITIONS =====
+const topicsPhysical = [
+  { id:'discipline', label:'Geography as a Discipline', url:'paper1-physical.html#discipline' },
+  { id:'origin-earth', label:'Origin of the Earth', url:'paper1-physical.html#origin-earth' },
+  { id:'interior-earth', label:'Interior of the Earth', url:'paper1-physical.html#interior-earth' },
+  { id:'plate-tectonics', label:'Plate Tectonics', url:'paper1-physical.html#plate-tectonics' },
+  { id:'volcanoes', label:'Volcanoes & Earthquakes', url:'paper1-physical.html#volcanoes' },
+  { id:'weathering', label:'Weathering & Mass Wasting', url:'paper1-physical.html#weathering' },
+  { id:'landforms', label:'Fluvial, Glacial & Desert Landforms', url:'paper1-physical.html#landforms' },
+  { id:'atmosphere', label:'Atmospheric Structure', url:'paper1-physical.html#atmosphere' },
+  { id:'heat-budget', label:'Heat Budget of the Earth', url:'paper1-physical.html#heat-budget' },
+  { id:'pressure-winds', label:'Pressure Belts & Wind Systems', url:'paper1-physical.html#pressure-winds' },
+  { id:'monsoon', label:'Monsoon (Indian & Global)', url:'paper1-physical.html#monsoon' },
+  { id:'cyclones', label:'Cyclones & Anticyclones', url:'paper1-physical.html#cyclones' },
+  { id:'koppen', label:'Köppen Climate Classification', url:'paper1-physical.html#koppen' },
+  { id:'ocean-floor', label:'Ocean Floor Relief', url:'paper1-physical.html#ocean-floor' },
+  { id:'ocean-currents', label:'Ocean Currents (Warm & Cold)', url:'paper1-physical.html#ocean-currents' },
+  { id:'tides', label:'Tides', url:'paper1-physical.html#tides' },
+  { id:'ecosystems', label:'Ecosystems & Biomes', url:'paper1-physical.html#ecosystems' },
+  { id:'biodiversity', label:'Biodiversity', url:'paper1-physical.html#biodiversity' },
+];
+
+const topicsHuman = [
+  { id:'perspectives', label:'Perspectives in Human Geography', url:'paper1-human.html#perspectives' },
+  { id:'population-growth', label:'Population Growth & Distribution', url:'paper1-human.html#population-growth' },
+  { id:'migration', label:'Migration Theories', url:'paper1-human.html#migration' },
+  { id:'settlements', label:'Rural & Urban Settlements', url:'paper1-human.html#settlements' },
+  { id:'agriculture', label:'Types of Agriculture', url:'paper1-human.html#agriculture' },
+  { id:'weber', label:"Weber's Industrial Location Theory", url:'paper1-human.html#weber' },
+  { id:'transport', label:'Transport & Trade Networks', url:'paper1-human.html#transport' },
+  { id:'central-place', label:'Central Place Theory (Christaller)', url:'paper1-human.html#central-place' },
+  { id:'von-thunen', label:'Von Thünen Agricultural Model', url:'paper1-human.html#von-thunen' },
+  { id:'rostow', label:"Rostow's Stages of Growth", url:'paper1-human.html#rostow' },
+  { id:'regional-planning', label:'Regional Planning Concepts', url:'paper1-human.html#regional-planning' },
+];
+
+const topicsIndia = [
+  { id:'geological', label:'Geological History of India', url:'paper2-india.html#geological' },
+  { id:'physiography', label:'Physiography of India', url:'paper2-india.html#physiography' },
+  { id:'drainage', label:'Drainage System of India', url:'paper2-india.html#drainage' },
+  { id:'climate-india', label:'Climate & Indian Monsoon', url:'paper2-india.html#climate-india' },
+  { id:'vegetation', label:'Vegetation & Soils of India', url:'paper2-india.html#vegetation' },
+  { id:'population-india', label:'Population of India', url:'paper2-india.html#population-india' },
+  { id:'minerals', label:'Minerals & Energy Resources', url:'paper2-india.html#minerals' },
+  { id:'water-resources', label:'Water Resources', url:'paper2-india.html#water-resources' },
+  { id:'agriculture-india', label:'Agriculture in India', url:'paper2-india.html#agriculture-india' },
+  { id:'industry', label:'Industrial Regions of India', url:'paper2-india.html#industry' },
+  { id:'transport-india', label:'Transport & Communication', url:'paper2-india.html#transport-india' },
+  { id:'regional-dev', label:'Regional Development & Planning', url:'paper2-india.html#regional-dev' },
+];
+
+// ===== RENDER CHECKLIST =====
+function renderChecklist(container, topics) {
+  const progress = JSON.parse(localStorage.getItem('geomaster-progress') || '{}');
+  container.innerHTML = topics.map(t => `
+    <div class="topic-check-item ${progress[t.id] ? 'done' : ''}" id="check-${t.id}" onclick="toggleCheck('${t.id}', '${t.label}')">
+      <div class="check-circle">${progress[t.id] ? '✓' : ''}</div>
+      <span class="topic-check-label">${t.label}</span>
+      <a href="${t.url}" onclick="event.stopPropagation()" class="badge badge-ocean" style="font-size:0.7rem;padding:3px 8px">Study →</a>
+    </div>
+  `).join('');
+}
+
+function toggleCheck(id, label) {
+  const progress = JSON.parse(localStorage.getItem('geomaster-progress') || '{}');
+  if (progress[id]) { delete progress[id]; }
+  else { progress[id] = { read: true, date: new Date().toISOString() }; }
+  localStorage.setItem('geomaster-progress', JSON.stringify(progress));
+  refreshDashboard();
+  showToast(progress[id] ? '✅ Marked as read!' : 'Unmarked topic');
+}
+
+// ===== BOOKMARKS =====
+function renderBookmarks() {
+  const bm = JSON.parse(localStorage.getItem('geomaster-bookmarks') || '[]');
+  const container = document.getElementById('bookmarksList');
+  document.getElementById('bookmarkCount').textContent = bm.length;
+  if (!bm.length) {
+    container.innerHTML = `<div style="text-align:center;padding:32px 16px;color:var(--text-muted);font-size:0.9rem">
+      <div style="font-size:2.5rem;margin-bottom:12px">🔖</div>
+      <p>No bookmarks yet.</p></div>`;
+    return;
+  }
+  container.innerHTML = bm.map(b => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-weight:600;font-size:0.875rem;color:var(--text-primary)">🔖 ${b.title}</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">${new Date(b.date).toLocaleDateString('en-IN')}</div>
+      </div>
+      <a href="${b.url}" class="btn btn-primary btn-sm">Go →</a>
+    </div>
+  `).join('');
+}
+
+// ===== QUIZ HISTORY =====
+function renderQuizHistory() {
+  const records = JSON.parse(localStorage.getItem('geomaster-quiz-records') || '[]');
+  const container = document.getElementById('quizHistoryList');
+  document.getElementById('quizAttemptCount').textContent = records.length;
+
+  if (!records.length) {
+    container.innerHTML = `<div style="text-align:center;padding:32px 16px;color:var(--text-muted);font-size:0.9rem">
+      <div style="font-size:2.5rem;margin-bottom:12px">📝</div>
+      <p>No quiz history yet. <a href="quiz.html" style="color:var(--green-mid);font-weight:600">Take your first quiz →</a></p></div>`;
+    document.getElementById('bestScoreLabel').textContent = '—';
+    return;
+  }
+
+  const best = Math.max(...records.map(r => r.pct));
+  document.getElementById('bestScoreLabel').textContent = best + '%';
+
+  const sorted = [...records].reverse().slice(0, 10);
+  container.innerHTML = sorted.map(r => {
+    const color = r.pct >= 80 ? '#27ae60' : r.pct >= 60 ? '#e67e22' : '#e74c3c';
+    const bg = r.pct >= 80 ? '#d5f5e3' : r.pct >= 60 ? '#fef3c7' : '#ffe8e8';
+    return `<div class="quiz-record-row">
+      <div>
+        <div style="font-weight:600;font-size:0.875rem">${r.score}/${r.total} correct</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">${new Date(r.date).toLocaleString('en-IN', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+      </div>
+      <span class="score-badge" style="background:${bg};color:${color}">${r.pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== OVERALL STATS =====
+function refreshDashboard() {
+  const progress = JSON.parse(localStorage.getItem('geomaster-progress') || '{}');
+  const allTopics = [...topicsPhysical, ...topicsHuman, ...topicsIndia];
+  const total = allTopics.length;
+  const done = Object.keys(progress).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('bigProgressBar').style.width = pct + '%';
+  document.getElementById('progressCountLabel').textContent = `${done} / ${total} topics completed`;
+  document.getElementById('progressPctLabel').textContent = pct + '%';
+  document.getElementById('topicsReadCount').textContent = done;
+
+  // Re-render checklists
+  renderChecklist(document.getElementById('checklistPhysical'), topicsPhysical);
+  renderChecklist(document.getElementById('checklistHuman'), topicsHuman);
+  renderChecklist(document.getElementById('checklistIndia'), topicsIndia);
+
+  renderBookmarks();
+  renderQuizHistory();
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress? This will clear all topics marked as read.')) return;
+  localStorage.removeItem('geomaster-progress');
+  refreshDashboard();
+  showToast('Progress reset.');
+}
+
+function clearQuizHistory() {
+  if (!confirm('Clear quiz history?')) return;
+  localStorage.removeItem('geomaster-quiz-records');
+  renderQuizHistory();
+  showToast('Quiz history cleared.');
+}
+
+// ===== INIT =====
+refreshDashboard();
+</script>
+</body>
+</html>

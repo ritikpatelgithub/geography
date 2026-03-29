@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoMaster UPSC – Master Geography for UPSC Optional</title>
+  <meta name="description" content="The most comprehensive Geography learning platform for UPSC Optional. Study Physical & Human Geography with maps, diagrams, case studies, PYQs and quizzes." />
+  <meta name="keywords" content="UPSC Geography Optional, Physical Geography, Human Geography, India Geography, UPSC preparation, geomorphology, climatology" />
+  <link rel="canonical" href="index.html" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Favicon emoji fallback -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>" />
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌍</div>
+      <span>GeoMaster UPSC</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" title="Search topics" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical Geography</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human Geography</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – Geography of India</a>
+  <a href="quiz.html">📝 Quiz & MCQs</a>
+  <a href="notes.html">📄 Notes & Downloads</a>
+  <a href="progress.html">📊 Progress Dashboard</a>
+</div>
+
+<!-- ====== SEARCH OVERLAY ====== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics… e.g. Plate Tectonics, Monsoon, Weber" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge animate-fadeInUp">
+        🎯 &nbsp; UPSC Geography Optional · Complete Syllabus Coverage
+      </div>
+      <h1 class="hero-title animate-fadeInUp" style="animation-delay:0.1s">
+        Master <span class="highlight">Geography</span><br>for UPSC
+      </h1>
+      <p class="hero-subtitle animate-fadeInUp" style="animation-delay:0.2s">
+        A premium, visual-first learning platform for UPSC Geography Optional. Diagrams, maps, case studies, PYQs — everything you need to crack the exam.
+      </p>
+      <div class="hero-cta animate-fadeInUp" style="animation-delay:0.3s">
+        <a href="paper1-physical.html" class="btn btn-primary btn-lg">🚀 Start Learning</a>
+        <a href="quiz.html" class="btn btn-secondary btn-lg">📝 Take a Quiz</a>
+      </div>
+      <div class="hero-stats animate-fadeInUp" style="animation-delay:0.4s">
+        <div class="stat-item">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Topics Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">PYQs Included</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Visual Diagrams</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Complete Papers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual animate-fadeInUp" style="animation-delay:0.2s">
+      <div class="hero-globe">
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-inner">🌍</div>
+        <div class="floating-card">🌋 Plate Tectonics</div>
+        <div class="floating-card">🌀 Cyclones & Monsoon</div>
+        <div class="floating-card">🏔️ Himalayan Ranges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURES ====== -->
+<section class="section" id="features" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✨ Platform Features</div>
+      <h2 class="section-title">Everything You Need to Succeed</h2>
+      <p class="section-subtitle">Designed for serious UPSC aspirants — visual, structured, and exam-focused.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="card-icon" style="background:linear-gradient(135deg,#d8f3dc,#52b788)">🗺️</div>
+        <div class="card-title">Interactive Maps</div>
+        <div class="card-text">Explore physical features, climate zones, ocean currents, and India's regions through visual map references.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="card-icon" style="background:linear-gradient(135deg,#caf0f8,#48cae4)">📊</div>
+        <div class="card-title">Visual Diagrams</div>
+        <div class="card-text">Plate tectonics, rock cycles, monsoon patterns, atmospheric layers — explained with clear visual diagrams.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="card-icon" style="background:linear-gradient(135deg,#fff3dc,#e9c46a)">📋</div>
+        <div class="card-title">Case Studies</div>
+        <div class="card-text">Real-world geographic case studies that connect theory to practice and fetch marks in mains.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="card-icon" style="background:linear-gradient(135deg,#f5e6d3,#c9956c)">📝</div>
+        <div class="card-title">Previous Year Questions</div>
+        <div class="card-text">Topic-wise PYQs from UPSC Mains with year tags to identify high-priority areas.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="card-icon" style="background:linear-gradient(135deg,#ffe8e8,#e74c3c)">🧠</div>
+        <div class="card-title">Mind Maps</div>
+        <div class="card-text">Quick-revision mind maps for every major topic to consolidate knowledge before exams.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="card-icon" style="background:linear-gradient(135deg,#e8d5f5,#9b59b6)">🎯</div>
+        <div class="card-title">Smart Quizzes</div>
+        <div class="card-text">MCQ-based quizzes covering every topic with instant feedback and detailed explanations.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="card-icon" style="background:linear-gradient(135deg,#d5f5e3,#27ae60)">📈</div>
+        <div class="card-title">Progress Tracker</div>
+        <div class="card-text">Track which topics you've covered, your quiz scores, and overall preparation progress.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="card-icon" style="background:linear-gradient(135deg,#d6eaf8,#3498db)">🔖</div>
+        <div class="card-title">Bookmark System</div>
+        <div class="card-text">Bookmark important topics and pick up right where you left off across sessions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SYLLABUS OVERVIEW ====== -->
+<section class="section" id="syllabus">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">📚 Complete Syllabus</div>
+      <h2 class="section-title">Full Coverage of UPSC Geography Optional</h2>
+      <p class="section-subtitle">All topics from Paper I and Paper II systematically organized for maximum learning efficiency.</p>
+    </div>
+
+    <!-- Paper I – Physical Geography -->
+    <div class="topic-section reveal">
+      <div class="topic-header">
+        <div class="topic-icon green">🌋</div>
+        <div>
+          <div class="topic-title">Paper I – Section A: Physical Geography</div>
+          <div class="topic-subtitle">Geomorphology · Climatology · Oceanography · Biogeography</div>
+        </div>
+        <a href="paper1-physical.html" class="btn btn-primary btn-sm" style="margin-left:auto">Explore →</a>
+      </div>
+      <div class="sub-topics">
+        <a href="paper1-physical.html#discipline" class="sub-topic-chip"><span class="chip-dot"></span>Geography as a Discipline</a>
+        <a href="paper1-physical.html#origin-earth" class="sub-topic-chip"><span class="chip-dot"></span>Origin of the Earth</a>
+        <a href="paper1-physical.html#interior-earth" class="sub-topic-chip"><span class="chip-dot"></span>Interior of the Earth</a>
+        <a href="paper1-physical.html#plate-tectonics" class="sub-topic-chip"><span class="chip-dot"></span>Plate Tectonics</a>
+        <a href="paper1-physical.html#volcanoes" class="sub-topic-chip"><span class="chip-dot"></span>Volcanoes & Earthquakes</a>
+        <a href="paper1-physical.html#weathering" class="sub-topic-chip"><span class="chip-dot"></span>Weathering & Erosion</a>
+        <a href="paper1-physical.html#landforms" class="sub-topic-chip"><span class="chip-dot"></span>Landforms (Fluvial/Glacial/Desert)</a>
+        <a href="paper1-physical.html#atmosphere" class="sub-topic-chip"><span class="chip-dot"></span>Atmospheric Structure</a>
+        <a href="paper1-physical.html#heat-budget" class="sub-topic-chip"><span class="chip-dot"></span>Heat Budget of Earth</a>
+        <a href="paper1-physical.html#pressure-winds" class="sub-topic-chip"><span class="chip-dot"></span>Pressure & Wind Systems</a>
+        <a href="paper1-physical.html#monsoon" class="sub-topic-chip"><span class="chip-dot"></span>Monsoon (Indian & Global)</a>
+        <a href="paper1-physical.html#cyclones" class="sub-topic-chip"><span class="chip-dot"></span>Cyclones & Anticyclones</a>
+        <a href="paper1-physical.html#koppen" class="sub-topic-chip"><span class="chip-dot"></span>Köppen Climate Classification</a>
+        <a href="paper1-physical.html#ocean-floor" class="sub-topic-chip"><span class="chip-dot"></span>Ocean Floor Relief</a>
+        <a href="paper1-physical.html#ocean-currents" class="sub-topic-chip"><span class="chip-dot"></span>Ocean Currents</a>
+        <a href="paper1-physical.html#tides" class="sub-topic-chip"><span class="chip-dot"></span>Tides</a>
+        <a href="paper1-physical.html#ecosystems" class="sub-topic-chip"><span class="chip-dot"></span>Ecosystems & Biomes</a>
+        <a href="paper1-physical.html#biodiversity" class="sub-topic-chip"><span class="chip-dot"></span>Biodiversity & Degradation</a>
+      </div>
+    </div>
+
+    <!-- Paper I – Human Geography -->
+    <div class="topic-section reveal">
+      <div class="topic-header">
+        <div class="topic-icon ocean">🏙️</div>
+        <div>
+          <div class="topic-title">Paper I – Section B: Human Geography</div>
+          <div class="topic-subtitle">Population · Settlement · Economic · Models & Theories</div>
+        </div>
+        <a href="paper1-human.html" class="btn btn-ocean btn-sm" style="margin-left:auto">Explore →</a>
+      </div>
+      <div class="sub-topics">
+        <a href="paper1-human.html#perspectives" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Perspectives in Human Geography</a>
+        <a href="paper1-human.html#population-growth" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Population Growth & Distribution</a>
+        <a href="paper1-human.html#migration" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Migration Theories</a>
+        <a href="paper1-human.html#settlements" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Rural & Urban Settlements</a>
+        <a href="paper1-human.html#agriculture" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Agriculture Types & Patterns</a>
+        <a href="paper1-human.html#weber" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Weber's Industrial Location</a>
+        <a href="paper1-human.html#transport" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Transport & Trade</a>
+        <a href="paper1-human.html#central-place" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Central Place Theory (Christaller)</a>
+        <a href="paper1-human.html#von-thunen" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Von Thünen Model</a>
+        <a href="paper1-human.html#rostow" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Rostow's Growth Model</a>
+        <a href="paper1-human.html#regional-planning" class="sub-topic-chip"><span class="chip-dot" style="background:var(--ocean-light)"></span>Regional Planning Concepts</a>
+      </div>
+    </div>
+
+    <!-- Paper II – India -->
+    <div class="topic-section reveal">
+      <div class="topic-header">
+        <div class="topic-icon earth">🇮🇳</div>
+        <div>
+          <div class="topic-title">Paper II – Geography of India</div>
+          <div class="topic-subtitle">Physical Setting · Climate · Resources · Population · Development</div>
+        </div>
+        <a href="paper2-india.html" class="btn btn-sm" style="margin-left:auto;background:linear-gradient(135deg,#c9956c,#7d5a2e);color:#fff">Explore →</a>
+      </div>
+      <div class="sub-topics">
+        <a href="paper2-india.html#geological" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Geological History</a>
+        <a href="paper2-india.html#physiography" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Physiography (Himalayas, Plains, Plateau)</a>
+        <a href="paper2-india.html#drainage" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Drainage System of India</a>
+        <a href="paper2-india.html#climate-india" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Indian Monsoon System</a>
+        <a href="paper2-india.html#vegetation" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Natural Vegetation & Soils</a>
+        <a href="paper2-india.html#population-india" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Population Distribution & Density</a>
+        <a href="paper2-india.html#minerals" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Minerals & Energy Resources</a>
+        <a href="paper2-india.html#water-resources" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Water Resources</a>
+        <a href="paper2-india.html#agriculture-india" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Cropping Patterns & Green Revolution</a>
+        <a href="paper2-india.html#industry" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Industrial Regions of India</a>
+        <a href="paper2-india.html#transport-india" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Transport & Communication</a>
+        <a href="paper2-india.html#regional-dev" class="sub-topic-chip"><span class="chip-dot" style="background:var(--sand-mid)"></span>Regional Development & Planning</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW TO USE ====== -->
+<section class="section" id="howto" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">🗺️ Learning Path</div>
+      <h2 class="section-title">How to Use This Platform</h2>
+      <p class="section-subtitle">A structured approach to mastering UPSC Geography Optional efficiently.</p>
+    </div>
+
+    <div class="grid-4 reveal">
+      <div class="card text-center">
+        <div style="font-size:3rem;margin-bottom:16px">📖</div>
+        <div style="background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:8px">01</div>
+        <div class="card-title">Read Topics</div>
+        <div class="card-text">Start with Paper I Physical Geography. Each topic has clear explanations, key points, and UPSC notes.</div>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:3rem;margin-bottom:16px">📊</div>
+        <div style="background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:8px">02</div>
+        <div class="card-title">Study Diagrams</div>
+        <div class="card-text">Use visual diagrams, flowcharts and comparison tables to understand relationships and processes.</div>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:3rem;margin-bottom:16px">📋</div>
+        <div style="background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:8px">03</div>
+        <div class="card-title">Review PYQs</div>
+        <div class="card-text">Study previous year questions to understand what UPSC expects and identify high-weightage areas.</div>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:3rem;margin-bottom:16px">🎯</div>
+        <div style="background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:8px">04</div>
+        <div class="card-title">Take Quizzes</div>
+        <div class="card-text">Attempt topic-wise MCQs to test your understanding and track your progress over time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="section" style="background:linear-gradient(135deg,#0d2818,#1a3d2b,#023e8a);text-align:center;padding:100px 0">
+  <div class="container">
+    <div class="reveal" style="color:#fff">
+      <div style="font-size:3.5rem;margin-bottom:16px">🌍</div>
+      <h2 style="font-family:var(--font-head);font-size:clamp(1.8rem,4vw,3rem);font-weight:800;margin-bottom:16px">
+        Ready to Master UPSC Geography?
+      </h2>
+      <p style="color:rgba(255,255,255,0.7);max-width:560px;margin:0 auto 40px;font-size:1.05rem">
+        Join thousands of aspirants who are using GeoMaster UPSC to build a strong foundation in Geography Optional.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="paper1-physical.html" class="btn btn-lg" style="background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:#fff;box-shadow:0 4px 24px rgba(82,183,136,0.4)">
+          🚀 Start with Paper I
+        </a>
+        <a href="paper2-india.html" class="btn btn-lg btn-secondary" style="border-color:rgba(255,255,255,0.4);color:#fff;background:rgba(255,255,255,0.1)">
+          🇮🇳 Explore Indian Geography
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">🌍 GeoMaster UPSC</div>
+        <p>A premium Geography learning platform built exclusively for UPSC Optional aspirants. Visual, structured, and exam-focused.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Paper I</h4>
+        <a href="paper1-physical.html">Physical Geography</a>
+        <a href="paper1-physical.html#plate-tectonics">Plate Tectonics</a>
+        <a href="paper1-physical.html#monsoon">Climatology</a>
+        <a href="paper1-physical.html#ocean-currents">Oceanography</a>
+        <a href="paper1-human.html">Human Geography</a>
+      </div>
+      <div class="footer-col">
+        <h4>Paper II</h4>
+        <a href="paper2-india.html">Geography of India</a>
+        <a href="paper2-india.html#physiography">Physiography</a>
+        <a href="paper2-india.html#climate-india">Indian Monsoon</a>
+        <a href="paper2-india.html#agriculture-india">Agriculture</a>
+        <a href="paper2-india.html#regional-dev">Regional Dev.</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="quiz.html">Quiz & MCQs</a>
+        <a href="notes.html">Notes & PDFs</a>
+        <a href="progress.html">Progress Tracker</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GeoMaster UPSC. Built for aspirants, by aspirants.</span>
+      <span>Designed to help you succeed 🎯</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

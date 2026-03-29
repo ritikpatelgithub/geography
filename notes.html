@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes & Downloads | GeoMaster UPSC</title>
+  <meta name="description" content="Downloadable notes, mind maps, and quick revision sheets for UPSC Geography Optional. Print-ready PDFs for Physical Geography, Human Geography, and Indian Geography." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>" />
+  <style>
+    .notes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+    .note-card {
+      background:var(--bg-secondary); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:28px; transition:all var(--trans);
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .note-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); border-color:var(--green-light); }
+    .note-icon { font-size:2.5rem; }
+    .note-title { font-family:var(--font-head); font-weight:700; font-size:1.05rem; }
+    .note-desc { font-size:0.875rem; color:var(--text-secondary); line-height:1.6; flex:1; }
+    .note-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .note-size { font-size:0.75rem; color:var(--text-muted); }
+    .mindmap-box {
+      background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-xl); padding:40px;
+    }
+    .mindmap-center {
+      text-align:center; font-family:var(--font-head); font-size:1.2rem; font-weight:800;
+      background:linear-gradient(135deg,var(--green-mid),var(--ocean-mid));
+      color:#fff; padding:16px 28px; border-radius:100px; display:inline-block; margin-bottom:32px;
+    }
+    .mindmap-branches { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+    .mindmap-branch {
+      background:var(--bg-primary); border:1.5px solid var(--border); border-radius:var(--radius-md); padding:16px;
+      transition:all var(--trans);
+    }
+    .mindmap-branch:hover { border-color:var(--green-mid); background:var(--green-pale); }
+    .branch-title { font-weight:700; font-size:0.9rem; margin-bottom:8px; color:var(--text-primary); }
+    .branch-items { list-style:none; }
+    .branch-items li { font-size:0.8rem; color:var(--text-secondary); padding:2px 0; }
+    .branch-items li::before { content:'›'; margin-right:6px; color:var(--green-mid); }
+    .formula-card {
+      background:linear-gradient(135deg,rgba(26,61,43,0.05),rgba(0,119,182,0.05));
+      border:1px solid var(--border); border-left:4px solid var(--green-mid);
+      border-radius:0 var(--radius-md) var(--radius-md) 0; padding:20px 24px; margin-bottom:16px;
+    }
+    .formula-title { font-weight:700; color:var(--green-mid); margin-bottom:8px; font-size:0.9rem; }
+    .formula-text { font-family:monospace; font-size:0.9rem; color:var(--text-primary); background:var(--bg-primary); padding:8px 12px; border-radius:6px; }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">🌍</div><span>GeoMaster UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="notes.html" class="active">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – India</a>
+  <a href="quiz.html">📝 Quiz</a>
+  <a href="notes.html">📄 Notes</a>
+  <a href="progress.html">📊 Progress</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero" style="background:linear-gradient(135deg,#023e8a 0%,#1a3d2b 50%,#0d2818 100%)">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span style="color:#fff">Notes & Downloads</span></div>
+      <div style="font-size:3rem;margin-bottom:12px">📄</div>
+      <h1>Notes & Quick Revision</h1>
+      <p>Structured notes, mind maps, comparison tables, and key formulas for UPSC Geography Optional</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <span class="badge badge-green">Downloadable Notes</span>
+        <span class="badge badge-ocean">Mind Maps</span>
+        <span class="badge badge-sand">Key Formulas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:48px">
+  <div class="container">
+
+    <!-- Quick Access Notes -->
+    <div class="section-header reveal">
+      <div class="section-tag">📋 Study Notes</div>
+      <h2 class="section-title">Topic-wise Revision Notes</h2>
+      <p class="section-subtitle">Concise, exam-focused notes covering every topic of the UPSC Geography Optional syllabus.</p>
+    </div>
+
+    <div class="notes-grid">
+      <!-- Physical Geo Notes -->
+      <div class="note-card reveal">
+        <div class="note-icon">🌋</div>
+        <div class="note-title">Geomorphology – Complete Notes</div>
+        <div class="note-desc">Plate tectonics, landforms, weathering, erosion, fluvial/glacial/arid features with diagrams and PYQ answers.</div>
+        <div class="note-footer">
+          <span class="badge badge-green">Paper I – Physical</span>
+          <a href="paper1-physical.html#plate-tectonics" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+
+      <div class="note-card reveal reveal-delay-1">
+        <div class="note-icon">🌀</div>
+        <div class="note-title">Climatology & Monsoon Notes</div>
+        <div class="note-desc">Pressure belts, wind systems, monsoon mechanism, cyclones, El Niño, Köppen classification – all in one place.</div>
+        <div class="note-footer">
+          <span class="badge badge-green">Paper I – Physical</span>
+          <a href="paper1-physical.html#monsoon" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+
+      <div class="note-card reveal reveal-delay-2">
+        <div class="note-icon">🌊</div>
+        <div class="note-title">Oceanography Quick Notes</div>
+        <div class="note-desc">Ocean floor relief, temperature, salinity, ocean currents (warm & cold), tides, thermohaline circulation.</div>
+        <div class="note-footer">
+          <span class="badge badge-ocean">Paper I – Physical</span>
+          <a href="paper1-physical.html#ocean-currents" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+
+      <div class="note-card reveal">
+        <div class="note-icon">🏙️</div>
+        <div class="note-title">Human Geography – Models & Theories</div>
+        <div class="note-desc">Von Thünen, Christaller, Weber, Rostow, Burgess, Hoyt, DTM, Ravenstein Laws – all key models explained.</div>
+        <div class="note-footer">
+          <span class="badge badge-sand" style="background:#e8d5f5;color:#7d3c98">Paper I – Human</span>
+          <a href="paper1-human.html" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+
+      <div class="note-card reveal reveal-delay-1">
+        <div class="note-icon">🇮🇳</div>
+        <div class="note-title">Physiography & Drainage of India</div>
+        <div class="note-desc">Himalayan divisions, Indo-Gangetic plains, Deccan Plateau, river systems, coastal plains with comparative tables.</div>
+        <div class="note-footer">
+          <span class="badge badge-sand">Paper II – India</span>
+          <a href="paper2-india.html#physiography" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+
+      <div class="note-card reveal reveal-delay-2">
+        <div class="note-icon">🌾</div>
+        <div class="note-title">Agriculture & Economy of India</div>
+        <div class="note-desc">Kharif/Rabi/Zaid crops, Green Revolution, soil types, minerals, industries, transport networks of India.</div>
+        <div class="note-footer">
+          <span class="badge badge-sand">Paper II – India</span>
+          <a href="paper2-india.html#agriculture-india" class="btn btn-primary btn-sm">Read Online →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mind Maps -->
+    <div style="margin-top:64px">
+      <div class="section-header reveal">
+        <div class="section-tag">🧠 Mind Maps</div>
+        <h2 class="section-title">Quick Revision Mind Maps</h2>
+        <p class="section-subtitle">Visual summaries to consolidate knowledge and aid recall before the exam.</p>
+      </div>
+
+      <!-- Mind Map 1: Plate Tectonics -->
+      <div class="mindmap-box reveal" style="margin-bottom:28px">
+        <div style="text-align:center;margin-bottom:24px">
+          <div class="mindmap-center">🌋 Plate Tectonics</div>
+        </div>
+        <div class="mindmap-branches">
+          <div class="mindmap-branch">
+            <div class="branch-title">Evidence of Continental Drift</div>
+            <ul class="branch-items">
+              <li>Matching coastlines</li>
+              <li>Glossopteris fossils</li>
+              <li>Similar rock formations</li>
+              <li>Glacial evidence</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Types of Boundaries</div>
+            <ul class="branch-items">
+              <li>Convergent → mountains/trenches</li>
+              <li>Divergent → rift valleys/ridges</li>
+              <li>Transform → earthquakes</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Driving Forces</div>
+            <ul class="branch-items">
+              <li>Mantle convection</li>
+              <li>Ridge push</li>
+              <li>Slab pull (gravity)</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Key Examples</div>
+            <ul class="branch-items">
+              <li>Himalayas (convergent)</li>
+              <li>Mid-Atlantic Ridge (divergent)</li>
+              <li>San Andreas Fault (transform)</li>
+              <li>Ring of Fire (convergent)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mind Map 2: Indian Monsoon -->
+      <div class="mindmap-box reveal" style="margin-bottom:28px">
+        <div style="text-align:center;margin-bottom:24px">
+          <div class="mindmap-center" style="background:linear-gradient(135deg,#023e8a,#0077b6)">🌧️ Indian Monsoon</div>
+        </div>
+        <div class="mindmap-branches">
+          <div class="mindmap-branch">
+            <div class="branch-title">Onset Mechanism</div>
+            <ul class="branch-items">
+              <li>Land heats faster than sea</li>
+              <li>Low pressure over NW India</li>
+              <li>SE trades cross equator</li>
+              <li>SW Monsoon arrives June 1 (Kerala)</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Influencing Factors</div>
+            <ul class="branch-items">
+              <li>ITCZ northward shift</li>
+              <li>Tibetan Plateau heating</li>
+              <li>Jet stream retreat</li>
+              <li>El Niño / La Niña</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Two Branches</div>
+            <ul class="branch-items">
+              <li>Arabian Sea → Western Ghats</li>
+              <li>Bay of Bengal → NE India</li>
+              <li>Merge at Punjab plains</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Variability & Extremes</div>
+            <ul class="branch-items">
+              <li>Highest: Mawsynram (~11000mm)</li>
+              <li>Lowest: Jaisalmer (&lt;100mm)</li>
+              <li>Drought years: El Niño effect</li>
+              <li>Flood years: La Niña effect</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mind Map 3: Models Summary -->
+      <div class="mindmap-box reveal" style="margin-bottom:28px">
+        <div style="text-align:center;margin-bottom:24px">
+          <div class="mindmap-center" style="background:linear-gradient(135deg,#7d3c98,#9b59b6)">📐 Geographic Models</div>
+        </div>
+        <div class="mindmap-branches">
+          <div class="mindmap-branch">
+            <div class="branch-title">Agricultural Location</div>
+            <ul class="branch-items">
+              <li>Von Thünen: Concentric rings</li>
+              <li>Land rent decreases with distance</li>
+              <li>Perishable crops nearest to market</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Industrial Location</div>
+            <ul class="branch-items">
+              <li>Weber: Least cost theory</li>
+              <li>Material index &gt;1 = material-oriented</li>
+              <li>Isodapanes = equal transport cost</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Settlement Theory</div>
+            <ul class="branch-items">
+              <li>Christaller: K=3 (market)</li>
+              <li>K=4 (traffic)</li>
+              <li>K=7 (administrative)</li>
+              <li>Hexagonal market areas</li>
+            </ul>
+          </div>
+          <div class="mindmap-branch">
+            <div class="branch-title">Development Models</div>
+            <ul class="branch-items">
+              <li>Rostow: 5 stages of growth</li>
+              <li>Frank: Dependency theory</li>
+              <li>Myrdal: Backwash/Spread effects</li>
+              <li>Perroux: Growth poles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Formulas -->
+    <div style="margin-top:64px">
+      <div class="section-header reveal">
+        <div class="section-tag">🔢 Key Formulas</div>
+        <h2 class="section-title">Important Formulas & Indices</h2>
+        <p class="section-subtitle">Quantitative geography formulas frequently asked in UPSC Geography Optional.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <div>
+          <div class="formula-card">
+            <div class="formula-title">Population Density</div>
+            <div class="formula-text">Density = Total Population ÷ Total Area (km²)</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Connectivity Index (Beta)</div>
+            <div class="formula-text">β = E (edges/links) ÷ V (vertices/nodes)<br>β &gt; 1 = good connectivity</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Von Thünen Economic Rent</div>
+            <div class="formula-text">R = E(p − a) − Efk<br>Where: p = market price, a = production cost<br>f = transport rate, k = distance, E = yield</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Weber's Material Index</div>
+            <div class="formula-text">MI = Weight of localised materials<br>÷ Weight of finished product<br>MI &gt; 1: Industry near raw material</div>
+          </div>
+        </div>
+        <div>
+          <div class="formula-card">
+            <div class="formula-title">Gravity Model (Migration)</div>
+            <div class="formula-text">Mij = G × (Pi × Pj) ÷ d²ij<br>M = migration, P = population, d = distance</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Sex Ratio</div>
+            <div class="formula-text">Sex Ratio = (Female Population ÷ Male Population) × 1000</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Natural Increase Rate</div>
+            <div class="formula-text">NIR = Birth Rate − Death Rate<br>(per 1000 population per year)</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">Cyclomatic Number (Network)</div>
+            <div class="formula-text">μ = e − v + p<br>e = edges, v = vertices, p = subgraphs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Tables -->
+    <div style="margin-top:64px">
+      <div class="section-header reveal">
+        <div class="section-tag">📊 Quick Comparisons</div>
+        <h2 class="section-title">Important Comparison Tables</h2>
+      </div>
+
+      <div class="reveal" style="margin-bottom:32px">
+        <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:16px;color:var(--text-primary)">🌋 Tropical vs. Temperate Cyclones</h3>
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Tropical Cyclone</th><th>Temperate Cyclone</th></tr></thead>
+          <tbody>
+            <tr><td>Origin</td><td>Warm oceans (&gt;27°C), 5–20° lat</td><td>Polar front, 40–65° lat</td></tr>
+            <tr><td>Size</td><td>100–500 km diameter</td><td>1000–3000 km diameter</td></tr>
+            <tr><td>Season</td><td>Summer (peak Aug–Oct)</td><td>Winter (year-round)</td></tr>
+            <tr><td>Eye</td><td>Present; calm, clear</td><td>Absent</td></tr>
+            <tr><td>Symmetry</td><td>Symmetrical</td><td>Asymmetrical (fronts)</td></tr>
+            <tr><td>Energy Source</td><td>Latent heat of condensation</td><td>Temperature contrast between air masses</td></tr>
+            <tr><td>Associated Hazards</td><td>Storm surge, heavy rain, winds</td><td>Snowstorms, moderate rain</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="reveal" style="margin-bottom:32px">
+        <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:16px;color:var(--text-primary)">🌊 Himalayan vs. Peninsular Rivers</h3>
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Himalayan Rivers</th><th>Peninsular Rivers</th></tr></thead>
+          <tbody>
+            <tr><td>Origin</td><td>Glaciers + monsoon rain</td><td>Monsoon rain only</td></tr>
+            <tr><td>Flow regime</td><td>Perennial (year-round)</td><td>Seasonal (monsoon-dependent)</td></tr>
+            <tr><td>Course type</td><td>Antecedent drainage</td><td>Consequent drainage</td></tr>
+            <tr><td>Valley shape</td><td>Gorges in mountains, plains below</td><td>Gorges in plateau (waterfalls)</td></tr>
+            <tr><td>Delta type</td><td>Large, bird's foot (Ganga-Brahmaputra)</td><td>Smaller, arcuate deltas</td></tr>
+            <tr><td>HEP potential</td><td>Very high (glacial + snow melt)</td><td>High (steep gradient, waterfalls)</td></tr>
+            <tr><td>Examples</td><td>Ganga, Yamuna, Brahmaputra, Indus</td><td>Mahanadi, Godavari, Krishna, Kaveri</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:16px;color:var(--text-primary)">📈 Key Geographic Theories – Quick Reference</h3>
+        <table class="compare-table">
+          <thead><tr><th>Theory/Model</th><th>Proponent</th><th>Year</th><th>Core Concept</th></tr></thead>
+          <tbody>
+            <tr><td>Continental Drift</td><td>Wegener</td><td>1912</td><td>All continents once formed Pangaea</td></tr>
+            <tr><td>Sea Floor Spreading</td><td>Harry Hess</td><td>1960</td><td>New crust at mid-ocean ridges</td></tr>
+            <tr><td>Central Place Theory</td><td>Christaller</td><td>1933</td><td>Hexagonal market area, K-value system</td></tr>
+            <tr><td>Agricultural Location</td><td>Von Thünen</td><td>1826</td><td>Concentric rings, land rent model</td></tr>
+            <tr><td>Industrial Location</td><td>Alfred Weber</td><td>1909</td><td>Least cost (transport + labour)</td></tr>
+            <tr><td>Concentric Zone</td><td>Burgess</td><td>1925</td><td>City grows in concentric rings</td></tr>
+            <tr><td>Sector Model</td><td>Hoyt</td><td>1939</td><td>City grows in sectors along transport lines</td></tr>
+            <tr><td>Multiple Nuclei</td><td>Harris & Ullman</td><td>1945</td><td>Multiple growth centres in city</td></tr>
+            <tr><td>Stages of Growth</td><td>Rostow</td><td>1960</td><td>5 linear development stages</td></tr>
+            <tr><td>Growth Pole</td><td>Perroux</td><td>1955</td><td>Development concentrated at poles</td></tr>
+            <tr><td>Core-Periphery</td><td>Friedmann</td><td>1966</td><td>Regional inequality; core dominates periphery</td></tr>
+            <tr><td>Demographic Transition</td><td>Thompson / Notestein</td><td>1929/1945</td><td>4-stage model of population change</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-text">🌍 GeoMaster UPSC</div><p>A premium Geography learning platform for UPSC Optional aspirants.</p></div>
+      <div class="footer-col"><h4>Paper I</h4><a href="paper1-physical.html">Physical Geography</a><a href="paper1-human.html">Human Geography</a></div>
+      <div class="footer-col"><h4>Paper II</h4><a href="paper2-india.html">Geography of India</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a><a href="progress.html">Progress</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 GeoMaster UPSC</span><span>Designed to help you succeed 🎯</span></div>
+  </div>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

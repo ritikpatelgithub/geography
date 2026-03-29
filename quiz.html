@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz & MCQs | GeoMaster UPSC</title>
+  <meta name="description" content="Practice UPSC Geography Optional MCQs covering Physical Geography, Human Geography, and Indian Geography. Topic-wise quizzes with explanations." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>" />
+  <style>
+    .quiz-filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; }
+    .quiz-filter-btn {
+      padding:8px 20px; border-radius:100px; border:1.5px solid var(--border);
+      background:var(--bg-secondary); cursor:pointer; font-size:0.875rem; font-weight:600;
+      color:var(--text-secondary); transition:all var(--trans); font-family:var(--font-body);
+    }
+    .quiz-filter-btn.active, .quiz-filter-btn:hover {
+      background:var(--green-mid); color:#fff; border-color:var(--green-mid);
+    }
+    .quiz-set-card {
+      background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-lg);
+      padding:28px; margin-bottom:20px; display:flex; align-items:center; gap:20px;
+      transition:all var(--trans); cursor:pointer;
+    }
+    .quiz-set-card:hover { box-shadow:var(--shadow-md); border-color:var(--green-light); transform:translateY(-2px); }
+    .quiz-set-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
+    .quiz-set-meta { flex:1; }
+    .quiz-set-title { font-family:var(--font-head); font-size:1.1rem; font-weight:700; margin-bottom:4px; }
+    .quiz-set-info { font-size:0.85rem; color:var(--text-muted); }
+    #quizArea { display:none; }
+    #quizArea.visible { display:block; }
+    .quiz-header-bar {
+      background:linear-gradient(135deg,var(--green-dark),var(--ocean-dark));
+      color:#fff; padding:20px 28px; border-radius:var(--radius-lg); margin-bottom:24px;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    }
+    .q-counter { font-family:var(--font-head); font-size:1.5rem; font-weight:800; }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">🌍</div><span>GeoMaster UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="paper1-physical.html">Paper I – Physical</a>
+      <a href="paper1-human.html">Paper I – Human</a>
+      <a href="paper2-india.html">Paper II – India</a>
+      <a href="quiz.html" class="active">Quiz</a>
+      <a href="notes.html">Notes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search-nav" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="paper1-physical.html">🌋 Paper I – Physical</a>
+  <a href="paper1-human.html">🏙️ Paper I – Human</a>
+  <a href="paper2-india.html">🇮🇳 Paper II – India</a>
+  <a href="quiz.html">📝 Quiz</a>
+  <a href="notes.html">📄 Notes</a>
+  <a href="progress.html">📊 Progress</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autofocus />
+      <button style="font-size:20px;color:var(--text-muted)" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div style="padding-top:var(--nav-h)">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span style="color:#fff">Quiz & MCQs</span></div>
+      <div style="font-size:3rem;margin-bottom:12px">📝</div>
+      <h1>Quiz & MCQs</h1>
+      <p>Topic-wise MCQs with instant feedback and detailed explanations for UPSC Geography Optional</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <span class="badge badge-green">6 Quiz Sets</span>
+        <span class="badge badge-ocean">60+ Questions</span>
+        <span class="badge badge-sand">Explanations Included</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:48px">
+  <div class="container" style="max-width:860px">
+
+    <!-- Quiz Selection -->
+    <div id="quizSelection">
+      <div class="section-header reveal" style="text-align:left;margin-bottom:24px">
+        <div class="section-tag">🎯 Choose a Quiz Set</div>
+        <h2 class="section-title" style="text-align:left">Practice Topic-wise MCQs</h2>
+      </div>
+
+      <div class="quiz-filter-bar reveal">
+        <button class="quiz-filter-btn active" onclick="filterQuiz('all', this)">All Sets</button>
+        <button class="quiz-filter-btn" onclick="filterQuiz('physical', this)">Physical Geography</button>
+        <button class="quiz-filter-btn" onclick="filterQuiz('human', this)">Human Geography</button>
+        <button class="quiz-filter-btn" onclick="filterQuiz('india', this)">Indian Geography</button>
+      </div>
+
+      <div id="quizList">
+        <div class="quiz-set-card reveal" data-category="physical" onclick="startQuiz('geomorphology')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#d8f3dc,#52b788)">🌋</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Geomorphology & Interior of Earth</div>
+            <div class="quiz-set-info">10 Questions · Plate Tectonics, Landforms, Seismic Waves</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-green">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+
+        <div class="quiz-set-card reveal reveal-delay-1" data-category="physical" onclick="startQuiz('climatology')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#caf0f8,#48cae4)">🌀</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Climatology & Monsoon</div>
+            <div class="quiz-set-info">10 Questions · Pressure Belts, Monsoon, Cyclones, Köppen</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-ocean">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+
+        <div class="quiz-set-card reveal reveal-delay-2" data-category="physical" onclick="startQuiz('oceanography')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#d6eaf8,#3498db)">🌊</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Oceanography</div>
+            <div class="quiz-set-info">10 Questions · Ocean Floor, Currents, Tides, Salinity</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-ocean">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+
+        <div class="quiz-set-card reveal reveal-delay-3" data-category="human" onclick="startQuiz('humanGeo')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#e8d5f5,#9b59b6)">🏙️</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Human Geography & Models</div>
+            <div class="quiz-set-info">10 Questions · Population, Migration, Settlements, Theories</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-sand" style="background:#e8d5f5;color:#7d3c98">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+
+        <div class="quiz-set-card reveal" data-category="india" onclick="startQuiz('indiaPhysical')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#f5e6d3,#c9956c)">🇮🇳</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Physical Geography of India</div>
+            <div class="quiz-set-info">10 Questions · Physiography, Drainage, Soils, Vegetation</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-sand">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+
+        <div class="quiz-set-card reveal reveal-delay-1" data-category="india" onclick="startQuiz('indiaEcon')">
+          <div class="quiz-set-icon" style="background:linear-gradient(135deg,#d5f5e3,#27ae60)">📊</div>
+          <div class="quiz-set-meta">
+            <div class="quiz-set-title">Economic & Regional Geography of India</div>
+            <div class="quiz-set-info">10 Questions · Resources, Agriculture, Industry, Transport</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge badge-green">10 Qs</span>
+            <button class="btn btn-primary btn-sm">Start →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Quiz Area -->
+    <div id="quizArea">
+      <div class="quiz-header-bar">
+        <div>
+          <div style="font-size:0.8rem;opacity:0.7;margin-bottom:4px">Currently attempting</div>
+          <div class="q-counter" id="quizTitle">Quiz</div>
+        </div>
+        <button class="btn btn-sm" onclick="exitQuiz()" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)">✕ Exit Quiz</button>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-text">🌍 GeoMaster UPSC</div><p>A premium Geography learning platform for UPSC Optional aspirants.</p></div>
+      <div class="footer-col"><h4>Paper I</h4><a href="paper1-physical.html">Physical Geography</a><a href="paper1-human.html">Human Geography</a></div>
+      <div class="footer-col"><h4>Paper II</h4><a href="paper2-india.html">Geography of India</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a><a href="progress.html">Progress</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 GeoMaster UPSC</span><span>Designed to help you succeed 🎯</span></div>
+  </div>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="script.js"></script>
+<script>
+// ===== QUIZ DATA =====
+const quizSets = {
+  geomorphology: {
+    title: '🌋 Geomorphology & Interior of Earth',
+    questions: [
+      { question: 'Which discontinuity separates the Earth\'s crust from the mantle?', options: ['Gutenberg Discontinuity', 'Lehmann Discontinuity', 'Mohorovičić Discontinuity', 'Conrad Discontinuity'], answer: 2, explanation: 'The Mohorovičić (Moho) Discontinuity separates the crust from the mantle at approximately 35 km depth under continents and 5–10 km under oceans.' },
+      { question: 'S-waves (Secondary seismic waves) cannot travel through:', options: ['Solid rocks', 'Liquid outer core', 'Continental crust', 'Oceanic crust'], answer: 1, explanation: 'S-waves are shear waves that require rigid material to travel. They cannot pass through liquids, which is how scientists concluded Earth\'s outer core is liquid.' },
+      { question: 'Which type of plate boundary creates the deepest oceanic trenches?', options: ['Divergent boundary', 'Transform boundary', 'Continental-continental convergent', 'Oceanic-continental convergent'], answer: 3, explanation: 'When oceanic plate subducts beneath continental plate (oceanic-continental convergent boundary), the denser oceanic plate sinks into the mantle creating deep trenches like the Mariana Trench.' },
+      { question: 'The concept of seafloor spreading was proposed by:', options: ['Alfred Wegener', 'Harry Hess', 'Arthur Holmes', 'F.B. Taylor'], answer: 1, explanation: 'Harry Hess proposed seafloor spreading in 1960, suggesting new oceanic crust is created at mid-ocean ridges and moves outward, which became key evidence for plate tectonics.' },
+      { question: 'Which landform is NOT associated with glacial erosion?', options: ['Cirque', 'Drumlin', 'Arête', 'Horn/Pyramidal peak'], answer: 1, explanation: 'Drumlins are depositional glacial landforms – elongated hills formed from glacial till. Cirques, arêtes, and horns are all erosional glacial landforms.' },
+      { question: 'Barchans are:', options: ['Glacial depositional features', 'Crescent-shaped sand dunes in deserts', 'Flat-topped submarine mountains', 'River delta features'], answer: 1, explanation: 'Barchans are crescent-shaped sand dunes that form in deserts with a consistent wind direction and limited sand supply. Their horns point downwind.' },
+      { question: 'The Mariana Trench is located in:', options: ['Atlantic Ocean', 'Indian Ocean', 'Pacific Ocean', 'Arctic Ocean'], answer: 2, explanation: 'The Mariana Trench is in the western Pacific Ocean. Its deepest point, Challenger Deep, at ~11,034m is the deepest known point on Earth.' },
+      { question: 'Which type of volcano has broad, gently sloping flanks and produces low-viscosity lava?', options: ['Composite/Stratovolcano', 'Cinder cone', 'Shield volcano', 'Lava dome'], answer: 2, explanation: 'Shield volcanoes (like Mauna Loa, Hawaii) have basaltic, low-viscosity lava that flows easily and creates broad, gentle slopes covering large areas.' },
+      { question: 'The Richter Scale measures:', options: ['Intensity of earthquake damage', 'Magnitude (energy released) of earthquake', 'Depth of earthquake focus', 'Duration of seismic waves'], answer: 1, explanation: 'The Richter Scale (developed by Charles Richter, 1935) measures the magnitude — the total energy released by an earthquake. It is a logarithmic scale.' },
+      { question: 'Which rock type is formed by the cooling of magma below Earth\'s surface?', options: ['Sedimentary rock', 'Metamorphic rock', 'Extrusive igneous rock', 'Intrusive igneous rock'], answer: 3, explanation: 'Intrusive igneous rocks (plutonic rocks) like granite form when magma cools slowly deep underground. Extrusive igneous rocks form from lava cooling at the surface.' }
+    ]
+  },
+  climatology: {
+    title: '🌀 Climatology & Monsoon',
+    questions: [
+      { question: 'The Inter-Tropical Convergence Zone (ITCZ) is characterised by:', options: ['High pressure and descending air', 'Low pressure, converging trade winds, and rising air', 'Strong westerly winds', 'Anticyclonic conditions'], answer: 1, explanation: 'The ITCZ is a belt of low pressure near the equator where trade winds from both hemispheres converge. Warm, moist air rises here, leading to heavy rainfall and thunderstorms.' },
+      { question: 'El Niño refers to:', options: ['A cold ocean current in the Pacific', 'Unusually warm sea surface temperatures in the central/eastern Pacific', 'A weather system in the Indian Ocean', 'The Northeast monsoon of India'], answer: 1, explanation: 'El Niño is the warming of sea surface temperatures in central/eastern Pacific. It weakens the Walker Circulation and typically suppresses the Indian Southwest Monsoon.' },
+      { question: 'Which climate type in the Köppen system is represented by "Af"?', options: ['Tropical monsoon', 'Tropical wet/equatorial climate (no dry season)', 'Tropical savanna', 'Hot desert'], answer: 1, explanation: '"A" in Köppen = Tropical (hottest month > 18°C); "f" = feucht (no dry season; rainfall every month > 60mm). Af = Tropical Wet/Equatorial climate.' },
+      { question: 'The concept of "Normal Lapse Rate" in the atmosphere is approximately:', options: ['10°C per 1000 metres', '6.5°C per 1000 metres', '3°C per 1000 metres', '15°C per 1000 metres'], answer: 1, explanation: 'The Environmental (Normal) Lapse Rate is ~6.5°C per 1000m in the troposphere. The Dry Adiabatic Lapse Rate is 10°C/1000m; Saturated Adiabatic is ~6°C/1000m.' },
+      { question: 'The Mistral wind blows from:', options: ['Sahara Desert towards Mediterranean', 'Central France/Alps towards Gulf of Lion (Mediterranean)', 'Atlantic towards Iberian Peninsula', 'Arabian Sea towards India'], answer: 1, explanation: 'Mistral is a cold, dry, northerly wind that blows from Central France (Massif Central/Alps) southward through the Rhône valley toward the Gulf of Lion and Mediterranean.' },
+      { question: 'Tropical cyclones in the Bay of Bengal are most frequent during:', options: ['June-July', 'December-January', 'October-November', 'February-March'], answer: 2, explanation: 'Bay of Bengal cyclones are most frequent from October to November (retreating monsoon season). The second peak is May-June (pre-monsoon).' },
+      { question: 'Temperature inversion occurs when:', options: ['Temperature decreases with height (normal condition)', 'Temperature increases with height (abnormal condition)', 'Temperature remains constant with height', 'Temperature drops rapidly at the surface'], answer: 1, explanation: 'Temperature inversion is when temperature increases (rather than decreases) with altitude. It occurs in anticyclones, valleys at night, and in the stratosphere (due to ozone absorption).' },
+      { question: 'The jet stream plays a crucial role in Indian monsoon onset because:', options: ['It brings moisture from the Indian Ocean', 'The retreat of subtropical jet stream from Himalayas triggers monsoon onset', 'It directly causes rainfall over India', 'It controls sea surface temperatures'], answer: 1, explanation: 'The western subtropical jet stream retreats north of the Himalayas in June, weakening the anticyclone over India. Simultaneously, the tropical easterly jet develops at upper levels, aiding monsoon onset.' },
+      { question: 'Which type of rainfall is associated with the Western Ghats?', options: ['Convectional rainfall', 'Frontal/Cyclonic rainfall', 'Orographic/Relief rainfall', 'Snowmelt'], answer: 2, explanation: 'The Western Ghats receive orographic (relief) rainfall. SW monsoon winds are forced to rise over the mountains, cool, condense and produce heavy rainfall on the windward (western) side.' },
+      { question: 'The Coriolis force causes winds to deflect:', options: ['Left in Northern Hemisphere, Right in Southern Hemisphere', 'Right in Northern Hemisphere, Left in Southern Hemisphere', 'Always towards the equator', 'Always towards the poles'], answer: 1, explanation: 'Due to Earth\'s rotation, the Coriolis force deflects moving air to the right in the Northern Hemisphere and to the left in the Southern Hemisphere.' }
+    ]
+  },
+  oceanography: {
+    title: '🌊 Oceanography',
+    questions: [
+      { question: 'The Gulf Stream is a:', options: ['Cold ocean current in the Pacific', 'Warm ocean current in the North Atlantic', 'Cold current off the coast of South America', 'Indian Ocean current'], answer: 1, explanation: 'The Gulf Stream is a powerful warm ocean current in the North Atlantic that originates in the Gulf of Mexico and flows northeast towards Europe, moderating European climate.' },
+      { question: 'Spring tides occur when:', options: ['The Moon is at 90° to the Sun-Earth line', 'The Sun, Moon, and Earth are aligned (new/full moon)', 'The Moon is at its apogee', 'Only during spring season'], answer: 1, explanation: 'Spring tides occur during new and full moon phases when Sun, Moon and Earth are aligned. Gravitational forces combine, producing tides with the maximum tidal range.' },
+      { question: 'The Humboldt (Peru) Current brings benefits to fishing because it:', options: ['Carries warm water rich in nutrients', 'Causes upwelling of cold, nutrient-rich deep water', 'Moderates the coastal climate', 'Reduces storm activity'], answer: 1, explanation: 'The cold Humboldt Current causes coastal upwelling along South America\'s west coast. Deep, nutrient-rich cold water rises to surface, supporting rich phytoplankton growth and hence productive fishing grounds.' },
+      { question: 'The deepest known point in the ocean is:', options: ['Java Trench (~7725m)', 'Puerto Rico Trench (~8400m)', 'Challenger Deep in Mariana Trench (~11034m)', 'Tonga Trench (~10,882m)'], answer: 2, explanation: 'Challenger Deep in the Mariana Trench, Pacific Ocean, is the deepest known point on Earth at approximately 11,034 metres below sea level.' },
+      { question: 'Halocline refers to:', options: ['Layer of rapid temperature change in ocean', 'Layer of rapid salinity change in ocean', 'The boundary between fresh and salt water', 'The surface layer of the ocean'], answer: 1, explanation: 'Halocline is the zone in the ocean where salinity changes rapidly with depth. Thermocline is where temperature changes rapidly. Pycnocline is where density changes rapidly.' },
+      { question: 'The thermohaline circulation (Great Ocean Conveyor Belt) is driven by:', options: ['Wind patterns only', 'Solar heating only', 'Differences in temperature and salinity creating density differences', 'Tidal forces'], answer: 2, explanation: 'Thermohaline circulation is driven by density differences caused by temperature (thermo) and salinity (haline) variations. Cold, dense, salty water sinks and drives deep ocean circulation globally.' },
+      { question: 'Mid-ocean ridges are associated with:', options: ['Convergent plate boundaries', 'Transform fault boundaries', 'Divergent plate boundaries where seafloor spreading occurs', 'Subduction zones'], answer: 2, explanation: 'Mid-ocean ridges form at divergent plate boundaries. As plates move apart, magma wells up from the mantle, creating new oceanic crust and forming underwater mountain chains.' },
+      { question: 'The salinity of ocean water is highest near:', options: ['Polar regions', 'Equatorial regions', 'Sub-tropical regions (20-30° latitudes)', 'Coastal areas'], answer: 2, explanation: 'Subtropical zones (20-30°N/S) have the highest salinity because evaporation exceeds precipitation there, concentrating salts. Equatorial and polar regions have lower salinity.' },
+      { question: 'Which of the following is a warm ocean current?', options: ['Labrador Current', 'Benguela Current', 'California Current', 'Agulhas Current'], answer: 3, explanation: 'Agulhas Current is a warm western boundary current flowing southward along the east coast of Africa. Labrador, Benguela, and California are all cold currents.' },
+      { question: 'The Bay of Fundy in Canada is famous for:', options: ['Highest oceanic salinity', 'Highest tidal range in the world (~17m)', 'Deepest ocean trench', 'Strongest ocean current'], answer: 1, explanation: 'Bay of Fundy (between New Brunswick and Nova Scotia, Canada) has the highest tidal range in the world, up to ~17 metres, due to its funnel-shaped geometry and resonance effect.' }
+    ]
+  },
+  humanGeo: {
+    title: '🏙️ Human Geography & Models',
+    questions: [
+      { question: 'Christaller\'s Central Place Theory uses a K=3 arrangement, which represents:', options: ['Administrative principle', 'Traffic principle', 'Marketing principle', 'Industrial principle'], answer: 2, explanation: 'K=3 is the Marketing Principle in Christaller\'s Central Place Theory. Each central place serves 3 smaller settlements (1 + 6 × 1/2 = 3). It maximises consumer access to goods.' },
+      { question: 'Von Thünen\'s innermost agricultural ring (closest to market) is occupied by:', options: ['Extensive grain farming', 'Ranching and animal husbandry', 'Market gardening and dairy', 'Forestry'], answer: 2, explanation: 'The innermost ring in Von Thünen\'s Isolated State model is occupied by market gardening and dairy as these products are perishable and require proximity to the market.' },
+      { question: 'The Demographic Transition Model Stage 4 is characterised by:', options: ['High birth rate, high death rate', 'High birth rate, falling death rate', 'Both birth and death rates low; stable population', 'Birth rate below death rate; negative growth'], answer: 2, explanation: 'Stage 4 (Post-Industrial) has both birth and death rates low, resulting in low natural population growth. Examples: USA, Western Europe, Australia.' },
+      { question: 'Ravenstein\'s Laws of Migration state that:', options: ['Most migration occurs over long distances', 'Migration takes place step-by-step from rural to urban', 'Economic motives are secondary to social/political', 'Women migrate more than men over long distances'], answer: 1, explanation: 'Ravenstein\'s Laws state migration is predominantly step-wise (village → small town → large town → city) and short-distance. Economic motives are PRIMARY.' },
+      { question: 'Weber\'s industrial location theory aims to find the point of:', options: ['Maximum profit', 'Maximum production', 'Minimum production and labour cost', 'Minimum transport cost only'], answer: 2, explanation: 'Weber\'s Least Cost Theory identifies the location that minimises total transport costs + any labour cost savings + agglomeration benefits. It is a cost minimisation (not profit maximisation) model.' },
+      { question: 'The concept of "Primate City" refers to:', options: ['A city that is the national capital', 'A city disproportionately larger than all other cities in a system', 'A city with the most historical importance', 'A city with the highest per capita income'], answer: 1, explanation: 'A Primate City (concept by Mark Jefferson, 1939) is one that is disproportionately large compared to the country\'s second-largest city, often dominating national politics, economy, and culture.' },
+      { question: 'Myrdal\'s "Backwash Effect" refers to:', options: ['Development spreading from core to periphery', 'Resources and people being attracted away from periphery to the developed core', 'Environmental degradation from industrialisation', 'Decline of the core region over time'], answer: 1, explanation: 'Backwash Effect (Myrdal) describes how growth in the core region attracts capital, skilled workers, and resources from the periphery, increasing regional inequality.' },
+      { question: 'Burgess Concentric Zone Model of urban structure was proposed for:', options: ['London', 'Paris', 'Chicago', 'New York'], answer: 2, explanation: 'E.W. Burgess (1925) based his Concentric Zone Model on his study of Chicago, Illinois. He proposed five concentric rings around the central CBD.' },
+      { question: 'Rostow\'s "Takeoff" stage is characterised by:', options: ['Subsistence economy dominates', 'Investment rate rises to over 10% of GDP', 'Mass consumption of consumer goods', 'Decline of leading sectors'], answer: 1, explanation: 'Rostow\'s Takeoff (Stage 3) requires savings/investment to rise to 10%+ of GNP. Leading sectors grow rapidly, and modern industrial techniques spread.' },
+      { question: 'Environmental Determinism as a geographical concept was strongly associated with:', options: ['Carl Sauer and cultural landscape', 'Ellen Churchill Semple and Ellsworth Huntington', 'Vidal de la Blache and possibilism', 'Harvey and radical geography'], answer: 1, explanation: 'Environmental Determinism was championed by Ratzel, Ellen Churchill Semple (his student), and Ellsworth Huntington (who linked climate to civilizational advancement).' }
+    ]
+  },
+  indiaPhysical: {
+    title: '🇮🇳 Physical Geography of India',
+    questions: [
+      { question: 'The Great Himalayan Range (Himadri) contains:', options: ['Siwalik Hills and Terai', 'The highest peaks including Everest, K2, Kanchenjunga', 'Valley of Kashmir and Doon Valley', 'The Karakoram Range'], answer: 1, explanation: 'The Greater (Great) Himalayas / Himadri is the northernmost and highest range, containing the world\'s highest peaks like Everest (8849m), K2 (8611m), and Kanchenjunga (8586m).' },
+      { question: 'Bhabhar is:', options: ['A type of alluvial soil in north India', 'A porous, coarse alluvial deposit at the base of the Himalayas where rivers disappear', 'The foothills of the Shiwalik range', 'A lake region in Terai'], answer: 1, explanation: 'Bhabhar is a 8-16 km wide coarse alluvial fan deposit at the foothills of the Himalayas. Rivers sink underground here due to porous material and re-emerge in the Terai.' },
+      { question: 'The Deccan Plateau slopes towards:', options: ['West (into Arabian Sea)', 'North (towards Ganga plains)', 'East (rivers flow to Bay of Bengal)', 'Uniformly towards south'], answer: 2, explanation: 'The Deccan Plateau is tilted eastward, which is why most major peninsular rivers (Mahanadi, Godavari, Krishna, Kaveri) flow eastward into the Bay of Bengal.' },
+      { question: 'The only major river in India that flows through a rift valley westward into the Arabian Sea is:', options: ['Sabarmati', 'Luni', 'Narmada', 'Mahi'], answer: 2, explanation: 'The Narmada flows through a rift valley (graben) between the Vindhya and Satpura ranges and drains westward into the Gulf of Khambhat, Arabian Sea. Tapi also flows through a rift valley.' },
+      { question: 'Mawsynram in Meghalaya receives the highest rainfall because:', options: ['It is near the Bay of Bengal coast', 'It is located at the funnel-shaped hills that receive orographic rainfall from Bay of Bengal branch of SW monsoon', 'It receives cyclonic rainfall', 'It is at high altitude'], answer: 1, explanation: 'Mawsynram (and nearby Cherrapunji) receive the world\'s highest rainfall due to orographic lift. The Bay of Bengal monsoon is funnelled into the bowl-shaped Khasi Hills, causing extreme rainfall.' },
+      { question: 'Black cotton soil (Regur) is best suited for growing cotton because:', options: ['It has high nitrogen content', 'It retains moisture well due to high clay content with swelling/shrinking ability', 'It is found in the Ganga plains with good irrigation', 'It is nutrient-poor and forces cotton plants to produce more bolls'], answer: 1, explanation: 'Regur (Black) soil has high clay content (montmorillonite) that swells when wet and shrinks when dry, creating deep cracks. It retains moisture for long, ideal for cotton which needs moisture during dry periods.' },
+      { question: 'Sundarbans, the world\'s largest mangrove forest, is located in:', options: ['Kerala coast', 'Andaman Islands', 'West Bengal-Bangladesh delta region of Ganga-Brahmaputra', 'Odisha coast'], answer: 2, explanation: 'Sundarbans (UNESCO World Heritage) covers ~10,000 km² in the Ganga-Brahmaputra delta, straddling West Bengal (India) and Bangladesh. It is home to the Royal Bengal Tiger.' },
+      { question: 'The eastern coastal plain of India is wider than the western coastal plain because:', options: ['Eastern coast has older geological formations', 'Major Peninsular rivers form large deltas on the eastern coast', 'Eastern coast receives more rainfall', 'Western coast has been submerged more'], answer: 1, explanation: 'Major peninsular rivers (Mahanadi, Godavari, Krishna, Kaveri) deposit large amounts of sediment as they reach the Bay of Bengal, forming extensive deltas, making the eastern coastal plain wider.' },
+      { question: 'Which river is known as "Sorrow of Bihar"?', options: ['Gandak', 'Ghaghra', 'Kosi', 'Son'], answer: 2, explanation: 'Kosi River is called the "Sorrow of Bihar" because it frequently changes course and causes devastating floods in Bihar. It carries huge amounts of silt from the Himalayas.' },
+      { question: 'Laterite soil is typically found in areas with:', options: ['Low rainfall and high temperatures', 'High rainfall and high temperatures with distinct dry season (leaching)', 'Cold, humid climates', 'Riverine plains with annual flooding'], answer: 1, explanation: 'Laterite soil forms through laterisation in regions with high rainfall and temperature with a pronounced dry season. Silica is leached out, leaving iron and aluminium oxides which give it red colour.' }
+    ]
+  },
+  indiaEcon: {
+    title: '📊 Economic & Regional Geography of India',
+    questions: [
+      { question: 'The Golden Quadrilateral highway project connects:', options: ['Delhi-Mumbai-Chennai-Bangalore', 'Delhi-Mumbai-Chennai-Kolkata', 'Mumbai-Pune-Nashik-Surat', 'Delhi-Jaipur-Ahmedabad-Mumbai'], answer: 1, explanation: 'Golden Quadrilateral connects four major cities: Delhi, Mumbai, Chennai, and Kolkata (total ~5846 km), covering India\'s major industrial, agricultural, and cultural centres.' },
+      { question: 'India\'s largest iron and steel producing region is:', options: ['Mumbai-Pune region', 'Chota Nagpur Plateau (Jharkhand-Odisha)', 'Gujarat coast', 'Tamil Nadu'], answer: 1, explanation: 'The Chota Nagpur Plateau (Damodar Valley region) has the highest concentration of iron & steel plants – Jamshedpur (Tata), Bokaro, Durgapur, Rourkela – due to proximity to coal and iron ore.' },
+      { question: 'The Kharif season in India involves crops sown during:', options: ['October-November and harvested March-April', 'June-July with monsoon onset and harvested October-November', 'March-May and harvested June', 'December-January and harvested May'], answer: 1, explanation: 'Kharif crops (monsoon crops) are sown at the beginning of the SW Monsoon (June-July) and harvested after the monsoon (October-November). Examples: Rice, Cotton, Jowar, Bajra, Groundnut.' },
+      { question: 'Mumbai High is associated with:', options: ['The highest stock market index in Asia', 'Offshore petroleum extraction in Arabian Sea', 'A high-altitude weather monitoring station', 'India\'s highest-value real estate zone'], answer: 1, explanation: 'Mumbai High is India\'s largest offshore oil field, located ~160 km from Mumbai in the Arabian Sea. It accounts for a significant share of India\'s domestic crude oil production.' },
+      { question: 'The Green Revolution in India was most successful initially in:', options: ['Bihar and West Bengal', 'Punjab, Haryana and Western Uttar Pradesh', 'Andhra Pradesh and Tamil Nadu', 'Maharashtra and Karnataka'], answer: 1, explanation: 'The Green Revolution was most impactful in Punjab, Haryana, and western UP due to better irrigation (canal systems), flat topography, progressive farmers, and early adoption of HYV seeds.' },
+      { question: 'India\'s highest coal reserves are found in:', options: ['Rajasthan (Lignite)', 'Damodar Valley (Jharkhand, West Bengal)', 'Assam and Meghalaya', 'Andhra Pradesh coast'], answer: 1, explanation: 'Damodar Valley (spanning Jharkhand and West Bengal) contains the largest and highest-quality coal (bituminous) reserves in India. Jherkhand alone has about 26% of India\'s reserves.' },
+      { question: 'The BIMARU states of India are characterised by:', options: ['High Human Development Index and economic growth', 'High fertility rates, low literacy, and economic backwardness', 'Major industrial centres of India', 'States with highest agricultural output'], answer: 1, explanation: 'BIMARU (Bihar, Madhya Pradesh, Rajasthan, Uttar Pradesh) states have high population growth rates, low literacy, poor health indicators, and economic underdevelopment compared to southern/western states.' },
+      { question: 'India\'s National Waterway 1 (NW-1) runs through:', options: ['Ganga river from Allahabad (Prayagraj) to Haldia', 'Brahmaputra river in Assam', 'Godavari-Krishna river link', 'Coastal waterway along western coast'], answer: 0, explanation: 'National Waterway 1 (NW-1) stretches 1620 km along the Ganga between Allahabad (Prayagraj) and Haldia (West Bengal), passing through Varanasi, Patna, Bhagalpur, and Kolkata.' },
+      { question: 'Which Indian state has the largest area under tea cultivation?', options: ['Darjeeling (West Bengal)', 'Assam', 'Kerala', 'Tamil Nadu'], answer: 1, explanation: 'Assam is India\'s largest tea-producing state by area (and production). The Brahmaputra Valley\'s climate (heavy rainfall, high humidity, warm temperatures) is ideal for tea.' },
+      { question: 'Delhi-Mumbai Industrial Corridor (DMIC) aims to develop:', options: ['A super-fast rail line only', 'An integrated industrial and urban development zone along 1483 km corridor', 'A series of ports along Arabian Sea coast', 'A free trade zone between India and UAE'], answer: 1, explanation: 'DMIC (1483 km long, Delhi to Mumbai) is a mega infrastructure project with 24 investment nodes/cities, smart cities, logistics hubs, skill development centres, and dedicated freight corridors.' }
+    ]
+  }
+};
+
+let currentQuizSet = null;
+
+function filterQuiz(category, btn) {
+  document.querySelectorAll('.quiz-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.quiz-set-card').forEach(card => {
+    card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+  });
+}
+
+function startQuiz(setKey) {
+  currentQuizSet = setKey;
+  const set = quizSets[setKey];
+  document.getElementById('quizTitle').textContent = set.title;
+  document.getElementById('quizSelection').style.display = 'none';
+  const area = document.getElementById('quizArea');
+  area.classList.add('visible');
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.GeoQuiz.init(set.questions);
+}
+
+function exitQuiz() {
+  document.getElementById('quizArea').classList.remove('visible');
+  document.getElementById('quizSelection').style.display = 'block';
+  document.getElementById('quizSelection').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
